@@ -449,7 +449,7 @@ The recipe does not produce a separate Pure Air item; it consumes a filled tool 
 
 See [Reinforced Materials and Gears](ingredient-chains.md#reinforced-materials-and-gears), [Glue and Cable Chain](ingredient-chains.md#glue-and-cable-chain), and [Solar Cell Chain](ingredient-chains.md#solar-cell-chain) for expanded mod-added components.
 
-Recipe sources: `prototypes/Machinery/` (Assemblers, Air-Purification, ChemicalMachine, Compressor, Furnaces, Machinery, Mining-Drill, Radar, Refinery, and Robots).
+Recipe sources: `prototypes/Machinery/` (Assemblers, Air-Purification, Chemical-Machine, Compressor, Furnaces, Machinery, Mining-Drill, Radar, Refinery, and Robots).
 
 ## Military
 

@@ -449,7 +449,7 @@ data:extend({
         return tech
     end)(),
     -- Advanced Chemical Machine R2
-    create_tech("adv-chemical-machine-r2", "Machinery/r-07-1", 128, "a-f-f",
+    create_tech("adv-chemical-machine-r2", "Machinery/Chemical-Machine-R2", 256, "a-f-f",
         {
             "adv-chemical-machine-r1", "advanced-intermediate-products-r2",
             "production-science-pack", "utility-science-pack"
@@ -468,7 +468,7 @@ data:extend({
         {create_unlock_recipe("chemical-machine-r2")}
     ),
     -- Advanced Clean Products R2
-    create_tech("adv-clean-products-r2", "Machinery/Clean-Products-R2", 128, "a-f-g",
+    create_tech("adv-clean-products-r2", "Machinery/Clean-Products-R2", 256, "a-f-g",
         {"advanced-intermediate-products-r2", "production-science-pack", "utility-science-pack"},
         {
             count = 500,
@@ -487,7 +487,7 @@ data:extend({
         }
     ),
     -- Advanced Ore Processing R2
-    create_tech("adv-ore-processing-r2", "Machinery/Advanced-Ore-Processing-R2", 128, "a-f-h",
+    create_tech("adv-ore-processing-r2", "Machinery/Advanced-Ore-Processing-R2", 256, "a-f-h",
         {"adv-ore-processing-r1", "advanced-intermediate-products-r2", "utility-science-pack"},
         {
             count = 500,
@@ -565,7 +565,7 @@ data:extend({
         {create_unlock_recipe("centrifuge-r2")}
     ),
     -- Refinery R2
-    create_tech("refinery-machine-r2", "Machinery/r-03-1", 128, "a-f-j",
+    create_tech("refinery-machine-r2", "Machinery/Refinery-R2", 256, "a-f-j",
         {"refinery-machine-r1", "advanced-intermediate-products-r2", "production-science-pack", "utility-science-pack"},
         {
             count = 500,

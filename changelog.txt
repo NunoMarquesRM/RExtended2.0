@@ -1,4 +1,22 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.5.9
+Date: 28.11.2026
+  Changes:
+  Bugfixes:
+    - Fixed detached east and west fluid connectors on Chemical Machine R1.
+    - Fixed east and west facing pipe alignment and overlap on Refinery R1.
+  Graphics:
+    - Redesigned Water Condenser R2 with twin fans, staged cooling, and Apatitium details.
+    - Updated Refinery R1 technology artwork with a matching three-quarter view.
+    - Redesigned Refinery R2 with gold vessel armor, graphite towers, and four directional views.
+      Added turbulent blue-core burner flames with independent flicker and subtle rim lighting.
+      Updated its item icon and added matching technology artwork.
+    - Redesigned Chemical Machine R2 with Apatitium details and a reaction animation.
+      Updated its item icon and technology artwork.
+    - Updated Advanced Ore Processing R2 artwork to match the new Heat Forge and Cast Chamber.
+    - Redesigned Compressor R2 with Apatitium details, deeper directional views, and fitted pipes.
+      Updated its animations, icon, and shared Advanced Clean Products technology artwork.
+---------------------------------------------------------------------------------------------------
 Version: 2.5.8
 Date: 27.11.2026
   Info:

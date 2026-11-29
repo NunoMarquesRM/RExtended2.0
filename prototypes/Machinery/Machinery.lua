@@ -18,21 +18,7 @@ local function mixer_r1_pipe_pictures()
     return pictures
 end
 
--- The flat south face follows fluidbox recipe visibility, including connected ports.
-local water_condenser_r1_pipe_pictures = washerpipepictures()
-water_condenser_r1_pipe_pictures.south = {
-    filename = "__RExtended__/graphics/entity/Pipes/Water-Condenser-Cap-South-R1.png",
-    width = 256, height = 256, shift = {0, -0.5}, scale = 0.25
-}
-local water_condenser_r1_pipe_covers = pipe_r2_covers()
-water_condenser_r1_pipe_covers.south = util.empty_sprite()
 data:extend({
-    create_machinery_item("water-condenser-electric-r1",
-        "__RExtended__/graphics/icons/Machinery/Bulk/Water-Condenser-R1.png",
-        256, "machinery-condenser", "h-a", 50),
-    create_machinery_item("water-condenser-electric-r2",
-        "__RExtended__/graphics/icons/Machinery/Bulk/water-condenser-electric-r2.png",
-        32, "machinery-condenser", "h-b", 50),
     create_machinery_item("mixer-r1",
         "__RExtended__/graphics/icons/Machinery/Bulk/Mixer-R1.png",
         256, "machinery-mix", "c-a", 50),
@@ -50,26 +36,6 @@ data:extend({
     create_machinery_item("centrifuge-r2", "__RExtended__/graphics/icons/Machinery/Bulk/Centrifuge-R2.png",
         64, "machinery-mix", "c-c", 50),
 
-    create_machinery_recipe("water-condenser-electric-r1", 5, false,
-        {
-            {type = "item", name = "steel-plate", amount = 5},
-            {type = "item", name = "reinforced-iron-plate-r1", amount = 10},
-            {type = "item", name = "reinforced-copper-plate-r1", amount = 5},
-            {type = "item", name = "cable-r1", amount = 10},
-            {type = "item", name = "electric-component-r1", amount = 3}
-        },
-        {{type = "item", name = "water-condenser-electric-r1", amount = 1}}
-    ),
-    create_machinery_recipe("water-condenser-electric-r2", 5, false,
-        {
-            {type = "item", name = "water-condenser-electric-r1", amount = 1},
-            {type = "item", name = "machine-case-r2", amount = 1},
-            {type = "item", name = "fuse-r2", amount = 2},
-            {type = "item", name = "steel-plate", amount = 5},
-            {type = "item", name = "pipe", amount = 10}
-        },
-        {{type = "item", name = "water-condenser-electric-r2", amount = 1}}
-    ),
     create_machinery_recipe("mixer-r1", 7, false,
         {
             {type = "item", name = "steel-plate", amount = 10},
@@ -124,74 +90,6 @@ data:extend({
         {{type = "item", name = "centrifuge-r2", amount = 1}}
     ),
 --ENTITY
-    {-- Water Condenser
-        type = "assembling-machine",
-        name = "water-condenser-electric-r1",
-        icon = "__RExtended__/graphics/icons/Machinery/Bulk/Water-Condenser-R1.png",
-        icon_size = 256,
-        flags = {"placeable-neutral","placeable-player", "player-creation"},
-        minable = {hardness = 0.2, mining_time = 0.5, result = "water-condenser-electric-r1"},
-        max_health = 240,
-        corpse = "big-remnants",
-        resistances = {{type = "fire",percent = 80}},
-        fluid_boxes = {{
-            production_type = "output",
-            pipe_picture = water_condenser_r1_pipe_pictures,
-            pipe_covers = water_condenser_r1_pipe_covers,
-            volume = 1000,
-            pipe_connections = { 
-                {flow_direction="output", direction = defines.direction.south, position = {0, 1}},
-                {flow_direction="output", direction = defines.direction.north, position = {0, -1}},
-                {flow_direction="output", direction = defines.direction.east, position =  {1, 0}},
-                {flow_direction="output", direction = defines.direction.west, position =  {-1, 0}}
-            },
-            secondary_draw_orders = { north = -1 }
-        }},
-        fluid_boxes_off_when_no_fluid_recipe = true,
-        collision_box = {{-1.4, -1.4}, {1.4, 1.4}},
-        selection_box = {{-1.5, -1.5}, {1.5, 1.5}},
-        crafting_categories = {"red-water-condenser"},
-        energy_usage = "350kW",
-        ingredient_count = 4,
-        crafting_speed = 1,
-        next_upgrade = "water-condenser-electric-r2",
-        energy_source = {type = "electric", input_priority = "secondary", usage_priority = "secondary-input", emissions_per_minute = { pollution = 2.8 }},
-        fast_replaceable_group = "assembling-machine",
-        open_sound = { filename = "__base__/sound/machine-open.ogg", volume = 0.85 },
-        close_sound = { filename = "__base__/sound/machine-close.ogg", volume = 0.75 },
-        module_slots = 3,
-        module_specification = {
-            module_info_icon_shift = {0, 0.2},
-            module_info_multi_row_initial_height_modifier = -0.3
-        },
-        allowed_effects = {"consumption", "speed", "productivity", "pollution"},
-        working_sound = {
-            sound = {{ filename = "__base__/sound/chemical-plant.ogg" }},
-            idle_sound = { filename = "__base__/sound/idle1.ogg", volume = 0.6 },
-            apparent_volume = 0.8
-        },
-        graphics_set = {
-            animation = {
-                layers = {
-                    {
-                        filename = "__RExtended__/graphics/entity/Machinery/Water-Condensers/Water-Condenser-R1-Idle.png",
-                        width = 384, height = 456, shift = {0, -0.5},
-                        frame_count = 1, line_length = 1, scale = 0.35
-                    }
-                }
-            },
-            working_visualisations = {
-                {
-                    always_draw = false,
-                    animation = {
-                        filename = "__RExtended__/graphics/entity/Machinery/Water-Condensers/Water-Condenser-R1-Working.png",
-                        width = 384, height = 456, shift = {0, -0.5}, scale = 0.35,
-                        frame_count = 60, line_length = 8, animation_speed = 0.5
-                    }
-                }
-            }
-        }
-    },
     {-- Mixer
         type = "assembling-machine",
         name = "mixer-r1",
@@ -578,28 +476,3 @@ data:extend({
     }
 })
 
-local WaterCondenserR2 = table.deepcopy(data.raw['assembling-machine']['water-condenser-electric-r1'])
-WaterCondenserR2.fluid_boxes[1].pipe_picture = washerpipepictures()
-WaterCondenserR2.fluid_boxes[1].pipe_covers = pipe_r2_covers()
-WaterCondenserR2.name = "water-condenser-electric-r2"
-WaterCondenserR2.icon = "__RExtended__/graphics/icons/Machinery/Bulk/water-condenser-electric-r2.png"
-WaterCondenserR2.icon_size = 32
-WaterCondenserR2.minable.result = "water-condenser-electric-r2"
-WaterCondenserR2.energy_usage = "2MW"
-WaterCondenserR2.next_upgrade = nil
-WaterCondenserR2.energy_source.emissions_per_minute = { pollution = 16 }
-WaterCondenserR2.crafting_speed = 4
-WaterCondenserR2.module_slots = 3
-WaterCondenserR2.module_specification = {
-    module_info_icon_shift = {0, 0.2},
-    module_info_multi_row_initial_height_modifier = -0.3
-}
--- R2 keeps its original animated sheet independently of the R1 graphics.
-WaterCondenserR2.graphics_set.working_visualisations = nil
-WaterCondenserR2.graphics_set.animation = {
-    filename = "__RExtended__/graphics/entity/Machinery/Water-Condensers/water-condenser-electric-r2.png",
-    width = 256, height = 304, shift = {0.375, -0.71875}, scale = 0.5,
-    frame_count = 24, line_length = 8, animation_speed = 0.4
-}
-
-data:extend({WaterCondenserR2})
