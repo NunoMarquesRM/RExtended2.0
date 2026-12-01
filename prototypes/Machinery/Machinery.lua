@@ -25,12 +25,6 @@ data:extend({
     create_machinery_item("enrichment-chamber-r1",
         "__RExtended__/graphics/icons/Machinery/Bulk/Enrichment-Chamber-R1.png",
         256, "machinery-mix", "c-b", 50),
-    create_machinery_item("formation-furnace-r1",
-        "__RExtended__/graphics/icons/Machinery/Furnaces/formation-furnace-r1.png",
-        256, "machinery-formation", "d-a-a", 50),
-    create_machinery_item("formation-furnace-electric-r1",
-        "__RExtended__/graphics/icons/Machinery/Bulk/electric-formation-furnace-r1.png",
-        32, "machinery-formation", "d-b-a", 50),
     create_machinery_item("beacon-r1", "__RExtended__/graphics/icons/Machinery/Bulk/Beacon-Elite-R1.png",
         256, "machinery-lab", "g-c-a", 25),
     create_machinery_item("centrifuge-r2", "__RExtended__/graphics/icons/Machinery/Bulk/Centrifuge-R2.png",
@@ -44,24 +38,6 @@ data:extend({
             {type = "item", name = "reinforced-component-r1", amount = 10}
         },
         {{type = "item", name = "mixer-r1", amount = 1}}
-    ),
-    create_machinery_recipe("formation-furnace-r1", 2, false,
-        {
-            {type = "item", name = "reinforced-component-r1", amount = 4},
-            {type = "item", name = "reinforced-iron-plate-r1", amount = 4},
-            {type = "item", name = "reinforced-copper-plate-r1", amount = 4}
-        },
-        {{type = "item", name = "formation-furnace-r1", amount = 1}}
-    ),
-    create_machinery_recipe("formation-furnace-electric-r1", 6, false,
-        {
-            {type = "item", name = "reinforced-coal-plate-r1", amount = 10},
-            {type = "item", name = "reinforced-iron-plate-r1", amount = 10},
-            {type = "item", name = "reinforced-copper-plate-r1", amount = 10},
-            {type = "item", name = "reinforced-component-r1", amount = 10},
-            {type = "item", name = "cable-r1", amount = 10}
-        },
-        {{type = "item", name = "formation-furnace-electric-r1", amount = 1}}
     ),
     create_machinery_recipe("enrichment-chamber-r1", 4, false,
         {
@@ -156,132 +132,6 @@ data:extend({
                 scale = 0.3
             }
         }
-    },
-    {-- Formation Furnace
-        type = "assembling-machine",
-        name = "formation-furnace-r1",
-        icon = "__RExtended__/graphics/icons/Machinery/Furnaces/formation-furnace-r1.png",
-        icon_size = 256,
-        flags = {"placeable-neutral", "placeable-player", "player-creation"},
-        minable = {mining_time = 1, result = "formation-furnace-r1"},
-        max_health = 200,
-        corpse = "medium-remnants",
-        open_sound = { filename = "__base__/sound/machine-open.ogg", volume = 0.85 },
-        close_sound = { filename = "__base__/sound/machine-close.ogg", volume = 0.75 },
-        working_sound = { sound = { filename = "__base__/sound/furnace.ogg" } },
-        resistances = {{type = "fire",percent = 100}},
-        collision_box = {{-0.7, -0.7}, {0.7, 0.7}},
-        selection_box = {{-0.8, -1}, {0.8, 1}},
-        crafting_categories = {"red-furnace"},
-        energy_usage = "340kW",
-        ingredient_count = 2,
-        crafting_speed = 1,
-        module_slots = 2,
-        module_specification = {
-            module_info_icon_shift = {0, 0.2},
-            module_info_multi_row_initial_height_modifier = -0.3
-        },
-        allowed_effects = add_quality_effect_if_available(
-            {"consumption", "speed", "productivity", "pollution"}
-        ),
-        energy_source = {
-            type = "burner",
-            effectivity = 1,
-            fuel_inventory_size = 1,
-            emissions_per_minute = { pollution = 2.38 },
-            smoke = { {
-                name = "smoke",
-                deviation = {0.1, 0.1},
-                frequency = 0.5,
-                position = {0, 0},
-                starting_vertical_speed = 0.05
-            }}
-        },
-        graphics_set = {
-            animation = {
-                filename = "__RExtended__/graphics/entity/Machinery/Furnaces/formation-furnace-r1.png",
-                priority = "extra-high",
-                width = 384,
-                height = 256,
-                scale = 0.25,
-                frame_count = 1,
-                shift = {0.3, 0}
-            },
-            working_visualisations = {{
-                north_position = { 0.078125, 0.5234375},
-                west_position = { 0.078125, 0.5234375},
-                south_position = { 0.078125, 0.5234375},
-                east_position = { 0.078125, 0.5234375},
-                animation = {
-                    filename = "__RExtended__/graphics/entity/Machinery/Furnaces/formation-furnace-r1-fire.png",
-                    width = 92,
-                    height = 152,
-                    scale = 0.25,
-                    frame_count = 12,
-                    animation_speed = 0.4,
-                }
-            }}
-        },
-        fast_replaceable_group = "furnace"
-    },
-    {-- Formation Furnace Eletric
-        type = "assembling-machine",
-        name = "formation-furnace-electric-r1",
-        icon = "__RExtended__/graphics/icons/Machinery/Bulk/electric-formation-furnace-r1.png",
-        icon_size = 32,
-        flags = {"placeable-neutral", "placeable-player", "player-creation"},
-        minable = {mining_time = 1, result = "formation-furnace-electric-r1"},
-        max_health = 200,
-        corpse = "medium-remnants",
-        open_sound = { filename = "__base__/sound/machine-open.ogg", volume = 0.85 },
-        close_sound = { filename = "__base__/sound/machine-close.ogg", volume = 0.75 },
-        module_slots = 3,
-        module_specification = {
-            module_info_icon_shift = {0, 0.2},
-            module_info_multi_row_initial_height_modifier = -0.3
-        },
-        allowed_effects = add_quality_effect_if_available(
-            {"consumption", "speed", "productivity", "pollution"}
-        ),
-        working_sound = { sound = { filename = "__base__/sound/furnace.ogg" } },
-        resistances = {{ type = "fire", percent = 100 }},
-        collision_box = {{-1.2, -1.2}, {1.2, 1.2}},
-        selection_box = {{-1.5, -1.5}, {1.5, 1.5}},    
-        crafting_categories = {"red-furnace"},
-        energy_usage = "350kW",
-        ingredient_count = 2,
-        crafting_speed = 2,
-        energy_source = {
-            type = "electric",
-            usage_priority = "secondary-input",
-            emissions_per_minute = { pollution = 1.75 }
-        },
-        graphics_set = {
-            animation = {
-                filename = "__RExtended__/graphics/entity/Machinery/Bulk/formation-furnace-electric-r1.png",
-                priority = "extra-high",
-                width = 256,
-                height = 256,
-                frame_count = 1,
-                shift = {0.46875, -0.46875 },
-                scale = 0.5,
-            },
-            working_visualisations = {{
-                north_position = { 0.078125, 0.5234375},
-                west_position = { 0.078125, 0.5234375},
-                south_position = { 0.078125, 0.5234375},
-                east_position = { 0.078125, 0.5234375},
-                animation = {
-                    filename = "__RExtended__/graphics/entity/Machinery/Bulk/formation-furnace-electric-r1-fire.png",
-                    priority = "extra-high",
-                    width = 12,
-                    height = 16,
-                    frame_count = 12,
-                    shift = {-0.11, 0.346}
-                },
-            }}
-        },
-        fast_replaceable_group = "furnace"
     },
     {-- Enrichement Chamber
         type = "assembling-machine",

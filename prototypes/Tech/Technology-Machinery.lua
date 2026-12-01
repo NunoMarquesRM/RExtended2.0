@@ -506,7 +506,7 @@ data:extend({
         }
     ),
     -- Advanced Water Condenser
-    create_tech("adv-water-r2", "Machinery/r-04-1", 128, "a-f-h",
+    create_tech("adv-water-r2", "Machinery/Water-Condenser-R2", 256, "a-f-h",
         {
             "water-product-r1", "advanced-intermediate-products-r2",
             "production-science-pack", "utility-science-pack"
@@ -708,27 +708,22 @@ data:extend({
             create_unlock_recipe("steel-plate-r1-v1")
         }
     ),
-    -- Electric Furnace R2 (use the vanilla icon)
-    (function()
-        local tech = create_tech("electric-furnace-r2", "Machinery/r-01", 256, "c-j-b",
-            {"advanced-material-processing", "electric-furnace-r1", "chemical-science-pack"},
-            {
-                count = 100,
-                ingredients = {
-                    {science_packs.red, 1},
-                    {science_packs.green, 1},
-                    {science_packs.blue, 1}
-                },
-                time = 20
+    -- Electric Furnace R2
+    create_tech("electric-furnace-r2", "Machinery/Electric-Steel-Furnace-R2", 256, "c-j-b",
+        {"advanced-material-processing", "electric-furnace-r1", "chemical-science-pack"},
+        {
+            count = 100,
+            ingredients = {
+                {science_packs.red, 1},
+                {science_packs.green, 1},
+                {science_packs.blue, 1}
             },
-            {create_unlock_recipe("electric-steel-furnace")}
-        )
-        tech.icon = "__base__/graphics/technology/advanced-material-processing.png"
-        tech.icon_mipmaps = 4
-        return tech
-    end)(),
+            time = 20
+        },
+        {create_unlock_recipe("electric-steel-furnace")}
+    ),
     -- Advanced Formation Furnace
-    create_tech("adv-formation-furnace-r1", "Machinery/Advanced-Formation-Furnace-R1", 128, "a-f-e",
+    create_tech("adv-formation-furnace-r1", "Machinery/Advanced-Formation-Furnace-R1", 256, "a-f-e",
         {"electric-furnace-r1", "refined-coal-r1", "chemical-science-pack"},
         {
             count = 200,
