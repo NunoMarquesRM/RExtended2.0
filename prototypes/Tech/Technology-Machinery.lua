@@ -100,7 +100,7 @@ data:extend({
         {create_unlock_recipe("assembler-r1")}
     ),
     -- Machinery R3
-    create_tech("machinery-r3", "Assemblers/machinery-r3", 128, "c-j-d",
+    create_tech("machinery-r3", "Assemblers/Craft-Machine-R2", 256, "c-j-d",
         {
             "automation-3", "machinery-r2",
             "advanced-intermediate-products-r3", "utility-science-pack"
@@ -525,7 +525,7 @@ data:extend({
         {create_unlock_recipe("water-condenser-electric-r2")}
     ),
     -- Advanced Half Assembler
-    create_tech("adv-machinery-r2", "Assemblers/machinery-r1-1", 128, "a-f-i",
+    create_tech("adv-machinery-r2", "Assemblers/Compact-Craft-Machine-R2", 256, "a-f-i",
         {
             "machinery-r2", "advanced-intermediate-products-r2",
             "production-science-pack", "utility-science-pack"
