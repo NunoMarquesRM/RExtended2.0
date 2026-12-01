@@ -674,7 +674,7 @@ data:extend({
         {create_unlock_recipe("mining-drill-r2")}
     ),
     -- Electric Mining Drill R3
-    create_tech("electric-mining-r3", "Machinery/r-09", 128, "c-i-b",
+    create_tech("electric-mining-r3", "Machinery/Elite-Electric-Mining-Drill-R3", 256, "c-i-b",
         {"electric-mining-r2", "advanced-intermediate-products-r3", "military-science-pack"},
         {
             count = 600,

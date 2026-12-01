@@ -1,11 +1,22 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.5.9
-Date: 28.11.2026
+Date: 01.12.2026
   Changes:
   Bugfixes:
+    - Fixed detached east and west fluid fittings on the Advanced Electric Mining Drill.
     - Fixed detached east and west fluid connectors on Chemical Machine R1.
     - Fixed east and west facing pipe alignment and overlap on Refinery R1.
   Graphics:
+    - Redesigned the Elite Electric Mining Drill with Amazonium armor and planetary drive units.
+      Added directional mining cycles with rotating cutters and a dense flow of purple ore.
+      Updated the drill icon and replaced its old research artwork with an angled view.
+    - Redesigned the Advanced Craft Machine with Amazonium armor and upgraded robotic tooling.
+      Added a coordinated assembly cycle with articulated arms and powered clamps.
+      Created matching item and research icons, with an angled view for the technology.
+      Replaced its old fluid connectors with iron fittings aligned to the new frame.
+    - Redesigned the Advanced Compact Craft Machine with Apatitium armor and precision tooling.
+      Added a machining cycle with powered clamps, table movement, and a guided spindle.
+      Updated its item icon and added matching angled technology artwork.
     - Redesigned the Electric Formation Furnace with copper armor and a tiled cooling roof.
       Created a matching item icon and angled research image.
     - Redesigned the Electric Steel Furnace with steel and copper armor and animated heating coils.

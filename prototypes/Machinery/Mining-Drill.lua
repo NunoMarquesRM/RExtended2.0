@@ -20,13 +20,131 @@ local mining_drill_r2_connectors = {
         width = 256, height = 256, scale = 0.25, shift = {0.5, 0}
     }
 }
+-- Dedicated fluid inlet connectors for the redesigned R3 orientations.
+local mining_drill_r3_covers = pipe_r2_covers()
+mining_drill_r3_covers.north = util.empty_sprite()
+mining_drill_r3_covers.south.shift = {0, -0.25}
+local mining_drill_r3_connectors = {
+    north = {
+        filename = "__RExtended__/graphics/entity/Pipes/Mining-Drill-R3-Connector-North.png",
+        width = 256, height = 256, scale = 0.25, shift = {0, 0.5}
+    },
+    east = {
+        filename = "__RExtended__/graphics/entity/Pipes/Mining-Drill-R3-Connector-East.png",
+        width = 256, height = 256, scale = 0.25, shift = {-0.5, 0}
+    },
+    south = {
+        filename = "__RExtended__/graphics/entity/Pipes/Mining-Drill-R3-Connector-South.png",
+        width = 256, height = 256, scale = 0.25, shift = {0, -0.75}
+    },
+    west = {
+        filename = "__RExtended__/graphics/entity/Pipes/Mining-Drill-R3-Connector-West.png",
+        width = 256, height = 256, scale = 0.25, shift = {0.5, 0}
+    }
+}
+-- Cutter phases are shared between the twelve heads instead of repeating full machine frames.
+local function mining_drill_r3_south_working_animation()
+    local layers = {{
+        filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-South-Working.png",
+        priority = "extra-high",
+        width = 384, height = 384,
+        frame_count = 48, line_length = 8,
+        animation_speed = 0.6,
+        shift = {0, 0}, scale = 0.46875
+    }}
+    -- Left, top, width, height, and vertical offset within the shared cutter atlas.
+    local heads = {
+        {28, 114, 31, 40, 0}, {87, 118, 30, 39, 240}, {55, 123, 33, 43, 474},
+        {265, 118, 30, 39, 240}, {323, 114, 31, 40, 0}, {292, 123, 33, 43, 474},
+        {20, 259, 34, 43, 732}, {92, 264, 34, 46, 990}, {50, 267, 43, 58, 1266},
+        {257, 264, 34, 46, 990}, {331, 259, 34, 43, 732}, {289, 267, 43, 58, 1266}
+    }
+    for index, head in ipairs(heads) do
+        local phase_offset = (index - 1) * 7
+        local sequence = {}
+        for frame = 0, 47 do
+            local phase = (index - 1) % 2 == 0 and frame or 48 - frame
+            sequence[frame + 1] = (phase + phase_offset) % 48 + 1
+        end
+        layers[#layers + 1] = {
+            filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-Cutter-Atlas.png",
+            priority = "extra-high",
+            width = head[3], height = head[4], y = head[5],
+            frame_count = 48, line_length = 8,
+            frame_sequence = sequence,
+            animation_speed = 0.2666666667,
+            shift = {
+                (head[1] + head[3] / 2 - 192) * 0.46875 / 32,
+                (head[2] + head[4] / 2 - 192) * 0.46875 / 32
+            },
+            scale = 0.46875
+        }
+    end
+    return {layers = layers}
+end
+
+-- These three views share the approved cutter atlas and south-facing timing.
+local mining_drill_r3_direction_heads = {
+    North = {
+        {28, 125, 31, 40, 0}, {83, 130, 34, 46, 990}, {55, 137, 33, 43, 474},
+        {262, 130, 34, 46, 990}, {324, 125, 31, 40, 0}, {294, 137, 33, 43, 474},
+        {23, 271, 34, 43, 732}, {92, 278, 34, 46, 990}, {51, 281, 43, 58, 1266},
+        {256, 278, 34, 46, 990}, {333, 271, 34, 43, 732}, {289, 281, 43, 58, 1266}
+    },
+    East = {
+        {40, 92, 31, 40, 0}, {114, 98, 30, 39, 240}, {75, 103, 33, 43, 474},
+        {237, 98, 30, 39, 240}, {310, 92, 31, 40, 0}, {273, 103, 33, 43, 474},
+        {41, 293, 34, 46, 990}, {117, 300, 34, 46, 990}, {71, 304, 43, 58, 1266},
+        {235, 300, 34, 46, 990}, {313, 293, 34, 46, 990}, {270, 304, 43, 58, 1266}
+    },
+    West = {
+        {60, 82, 31, 40, 0}, {132, 85, 30, 39, 240}, {98, 90, 33, 43, 474},
+        {242, 85, 30, 39, 240}, {314, 82, 31, 40, 0}, {278, 90, 33, 43, 474},
+        {66, 294, 34, 46, 990}, {147, 303, 34, 46, 990}, {99, 313, 43, 58, 1266},
+        {237, 303, 34, 46, 990}, {320, 294, 34, 46, 990}, {273, 313, 43, 58, 1266}
+    }
+}
+local function mining_drill_r3_working_animation(direction)
+    local shift_y = ({North = 0, East = 0.3125, West = 0.40625})[direction]
+    local layers = {{
+        filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-"
+            .. direction .. "-Working.png",
+        priority = "extra-high",
+        width = 384, height = 384,
+        frame_count = 48, line_length = 8,
+        animation_speed = 0.6,
+        shift = {0, shift_y}, scale = 0.46875
+    }}
+    for index, head in ipairs(mining_drill_r3_direction_heads[direction]) do
+        local sequence = {}
+        for frame = 0, 47 do
+            local phase = (index - 1) % 2 == 0 and frame or 48 - frame
+            sequence[frame + 1] = (phase + (index - 1) * 7) % 48 + 1
+        end
+        layers[#layers + 1] = {
+            filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-Cutter-Atlas.png",
+            priority = "extra-high",
+            width = head[3], height = head[4], y = head[5],
+            frame_count = 48, line_length = 8,
+            frame_sequence = sequence,
+            animation_speed = 0.2666666667,
+            shift = {
+                (head[1] + head[3] / 2 - 192) * 0.46875 / 32,
+                (head[2] + head[4] / 2 - 192) * 0.46875 / 32 + shift_y
+            },
+            scale = 0.46875
+        }
+    end
+    return {layers = layers}
+end
+
 data:extend({
     create_machinery_item("mining-drill-r2",
         "__RExtended__/graphics/icons/Machinery/Mining-Drill/Mining-Drill-R2.png",
         256, "machinery-drill", "f-a", 50),
     create_machinery_item("mining-drill-r3",
-        "__RExtended__/graphics/icons/Machinery/Mining-Drill/mining-drill-r3.png",
-        32, "machinery-drill", "f-b", 50),
+        "__RExtended__/graphics/icons/Machinery/Mining-Drill/Elite-Electric-Mining-Drill-R3.png",
+        256, "machinery-drill", "f-b", 50),
 
     create_machinery_recipe("mining-drill-r2", 2, false,
         {
@@ -154,8 +272,8 @@ data:extend({
     {--Mining Drill R3
         type = "mining-drill",
         name = "mining-drill-r3",
-        icon = "__RExtended__/graphics/icons/Machinery/Mining-Drill/mining-drill-r3.png",
-        icon_size = 32,
+        icon = "__RExtended__/graphics/icons/Machinery/Mining-Drill/Elite-Electric-Mining-Drill-R3.png",
+        icon_size = 256,
         flags = {"placeable-neutral", "player-creation"},
         resource_categories = {"basic-solid"},
         minable = {mining_time = 1, result = "mining-drill-r3"},
@@ -168,6 +286,10 @@ data:extend({
         fast_replaceable_group = "mining-drill",
         input_fluid_box = {
             production_type = "input-output",
+            pipe_picture = mining_drill_r3_connectors,
+            pipe_covers = mining_drill_r3_covers,
+            draw_only_when_connected = true,
+            secondary_draw_orders = {north = 1, east = 1, south = 1, west = 1},
             volume = 100,
             base_area = 1,
             pipe_connections = {{ direction = defines.direction.south, position = {0, 2} }}
@@ -189,64 +311,99 @@ data:extend({
             {"consumption", "speed", "productivity", "pollution"}
         ),
         graphics_set = {
-            animation = {
+            always_draw_idle_animation = false,
+            idle_animation = {
                 north = {
-                    layers = {{
-                        priority = "extra-high",
-                        filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/minidrill-r3-n.png",
-                        width = 360,
-                        height = 360,
-                        frame_count = 16,
-                        line_length = 4,
-                        shift = {0.1875, 0.03125},
-                        animation_speed = 0.5,
-                        run_mode = "forward-then-backward",
-                        scale = 0.5
-                    }}
+                    priority = "extra-high",
+                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-North-Idle.png",
+                    width = 384,
+                    height = 384,
+                    frame_count = 1,
+                    line_length = 1,
+                    shift = {0, 0},
+                    scale = 0.46875
                 },
                 east = {
-                    layers = {{
-                        priority = "extra-high",
-                        filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/minidrill-r3-e.png",
-                        width = 360,
-                        height = 360,
-                        frame_count = 16,
-                        line_length = 4,
-                        shift = {0.1875, 0.03125},
-                        animation_speed = 0.5,
-                        run_mode = "forward-then-backward",
-                        scale = 0.5
-                    }}
+                    priority = "extra-high",
+                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-East-Idle.png",
+                    width = 384,
+                    height = 384,
+                    frame_count = 1,
+                    line_length = 1,
+                    shift = {0, 0.3125},
+                    scale = 0.46875
                 },
                 south = {
-                    layers = {{
-                        priority = "extra-high",
-                        filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/minidrill-r3-s.png",
-                        width = 360,
-                        height = 360,
-                        frame_count = 16,
-                        line_length = 4,
-                        shift = {0.1875, 0.03125},
-                        animation_speed = 0.5,
-                        run_mode = "forward-then-backward",
-                        scale = 0.5
-                    }}
+                    priority = "extra-high",
+                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-South-Idle.png",
+                    width = 384,
+                    height = 384,
+                    frame_count = 1,
+                    line_length = 1,
+                    shift = {0, 0},
+                    scale = 0.46875
                 },
                 west = {
-                    layers = {{
-                        priority = "extra-high",
-                        filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/minidrill-r3-w.png",
-                        width = 360,
-                        height = 360,
-                        frame_count = 16,
-                        line_length = 4,
-                        shift = {0.1875, 0.03125},
-                        animation_speed = 0.5,
-                        run_mode = "forward-then-backward",
-                        scale = 0.5
-                    }}
+                    priority = "extra-high",
+                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-West-Idle.png",
+                    width = 384,
+                    height = 384,
+                    frame_count = 1,
+                    line_length = 1,
+                    shift = {0, 0.40625},
+                    scale = 0.46875
                 }
-            }
+            },
+            animation = {
+                north = {
+                    priority = "extra-high",
+                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-North-Base.png",
+                    width = 384,
+                    height = 384,
+                    frame_count = 1,
+                    line_length = 1,
+                    shift = {0, 0},
+                    scale = 0.46875
+                },
+                east = {
+                    priority = "extra-high",
+                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-East-Base.png",
+                    width = 384,
+                    height = 384,
+                    frame_count = 1,
+                    line_length = 1,
+                    shift = {0, 0.3125},
+                    scale = 0.46875
+                },
+                south = {
+                    priority = "extra-high",
+                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-South-Base.png",
+                    width = 384,
+                    height = 384,
+                    frame_count = 1,
+                    line_length = 1,
+                    shift = {0, 0},
+                    scale = 0.46875
+                },
+                west = {
+                    priority = "extra-high",
+                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-West-Base.png",
+                    width = 384,
+                    height = 384,
+                    frame_count = 1,
+                    line_length = 1,
+                    shift = {0, 0.40625},
+                    scale = 0.46875
+                }
+            },
+            working_visualisations = {{
+                always_draw = false,
+                constant_speed = true,
+                north_animation = mining_drill_r3_working_animation("North"),
+                east_animation = mining_drill_r3_working_animation("East"),
+                south_animation = mining_drill_r3_south_working_animation(),
+                west_animation = mining_drill_r3_working_animation("West")
+            }}
         },
         resource_searching_radius = 3,
         vector_to_place_result = {0, -2.75},
