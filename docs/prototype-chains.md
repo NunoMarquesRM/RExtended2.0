@@ -149,10 +149,10 @@ Recipe source: `prototypes/Products/Pipes.lua`.
 
 ## Storage
 
-### Warehouse R1
+### Elite Warehouse
 
 ```text
-Warehouse R1
+Elite Warehouse
    ├── Steel Chest
    ├── Reinforced Iron Plate
    ├── Machine Casing
@@ -202,9 +202,9 @@ Recipe source: `prototypes/Storage/Pumps.lua`.
 ### Assemblers
 
 ```text
-Assembler R2
-   ├── Assembler R1
-   │      ├── Half Assembler R1
+Advanced Craft Machine
+   ├── Craft Machine
+   │      ├── Compact Craft Machine
    │      │      ├── Reinforced Iron Gear
    │      │      ├── Reinforced Copper Gear
    │      │      └── Electronic Circuit
@@ -217,8 +217,8 @@ Assembler R2
    ├── Steel Plate
    └── Electric Engine Unit
 
-Half Assembler R2
-   ├── Half Assembler R1
+Advanced Compact Craft Machine
+   ├── Compact Craft Machine
    ├── Advanced Machine Casing
    ├── Advanced Electronic Component
    ├── Advanced Fuse
@@ -250,7 +250,7 @@ Water Condenser R2
           ├── Reinforced Iron Plate
           ├── Reinforced Copper Plate
           ├── Cable
-          └── Electric Component
+          └── Electronic Component
 
 Compressor R2
    ├── Compressor R1
@@ -352,7 +352,7 @@ Centrifuge R2
 Electric Stone Furnace
    ├── Stone Furnace
    ├── Electronic Circuit
-   └── Electric Component
+   └── Electronic Component
 
 Electric Steel Furnace
    ├── Steel Furnace
@@ -360,13 +360,13 @@ Electric Steel Furnace
    ├── Reinforced Iron Plate
    └── Reinforced Copper Gear
 
-Mining Drill R2
+Advanced Electric Mining Drill
    ├── Electric Mining Drill
    ├── Advanced Machine Casing
    └── Advanced Fuse
 
-Mining Drill R3
-   ├── Mining Drill R2
+Elite Electric Mining Drill
+   ├── Advanced Electric Mining Drill
    ├── Cable
    ├── Elite Fuse
    ├── Reinforced Iron Plate
@@ -420,7 +420,7 @@ Active Provider Chest (Red)
 ### Radar and Air Purification
 
 ```text
-Red Radar
+Elite Radar
    ├── Radar
    ├── Advanced Electronic Component
    ├── Reinforced Copper Gear
@@ -449,7 +449,12 @@ The recipe does not produce a separate Pure Air item; it consumes a filled tool 
 
 See [Reinforced Materials and Gears](ingredient-chains.md#reinforced-materials-and-gears), [Glue and Cable Chain](ingredient-chains.md#glue-and-cable-chain), and [Solar Cell Chain](ingredient-chains.md#solar-cell-chain) for expanded mod-added components.
 
-Recipe sources: `prototypes/Machinery/` (Assemblers, Air-Purification, Chemical-Machine, Compressor, Furnaces, Machinery, Mining-Drill, Radar, Refinery, and Robots).
+Recipe sources in `prototypes/Machinery/`:
+
+- `Air-Purification.lua`, `Assemblers.lua`, `Cast-Chamber.lua`, and `Chemical-Machine.lua`.
+- `Compressor.lua`, `Furnaces.lua`, `Heat-Forge.lua`, and `Machinery.lua`.
+- `Mining-Drill.lua`, `Radar.lua`, `Refinery.lua`, and `Robots.lua`.
+- `Washer-Chambers.lua` and `Water-Condenser.lua`.
 
 ## Military
 

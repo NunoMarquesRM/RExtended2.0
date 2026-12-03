@@ -5,6 +5,12 @@
 
 # Features
 
+Requires **Factorio 2.1**. Space Age and Quality are optional.
+
+Detailed guides: [Technology Tree](docs/technology-tree.md),
+[Intermediate Product Ingredient Chains](docs/ingredient-chains.md), and
+[Other Prototype Ingredient Chains](docs/prototype-chains.md).
+
 - New material processing chains for cleaning and refining resources, making reinforced components, and producing specialty fluids.
 - Custom processing machines, with tiers available for selected machines. Machine stats and tiers vary by prototype.
 - Additional power generation, energy storage, and power distribution equipment.

@@ -7,28 +7,28 @@ Date: 01.12.2026
     - Fixed detached east and west fluid connectors on Chemical Machine R1.
     - Fixed east and west facing pipe alignment and overlap on Refinery R1.
   Graphics:
+    - Redesigned Boiler R2 with a rounded steel vessel, copper pipework, and a visible firebox.
+      Added dedicated side inlets with contoured steel mounts and copper retaining bands.
+      Created distinct insulated steam outlets for rotated connections.
+    - Redesigned Steam Engine R3 with paired cylinder banks and Apatitium protective panels.
+    - Redesigned Steam Engine R2 with grouped pistons, a copper flywheel, and a governor.
+    - Redesigned the High-Capacity Accumulator with Amazonium cells and integrated Elite Fuses.
+    - Redesigned the Advanced Accumulator with exposed lithium battery banks and Apatitium details
+      and updated its icon/technology artwork.
     - Redesigned the Elite Electric Mining Drill with Amazonium armor and planetary drive units.
-      Added directional mining cycles with rotating cutters and a dense flow of purple ore.
-      Updated the drill icon and replaced its old research artwork with an angled view.
     - Redesigned the Advanced Craft Machine with Amazonium armor and upgraded robotic tooling.
       Added a coordinated assembly cycle with articulated arms and powered clamps.
-      Created matching item and research icons, with an angled view for the technology.
       Replaced its old fluid connectors with iron fittings aligned to the new frame.
     - Redesigned the Advanced Compact Craft Machine with Apatitium armor and precision tooling.
       Added a machining cycle with powered clamps, table movement, and a guided spindle.
-      Updated its item icon and added matching angled technology artwork.
     - Redesigned the Electric Formation Furnace with copper armor and a tiled cooling roof.
-      Created a matching item icon and angled research image.
     - Redesigned the Electric Steel Furnace with steel and copper armor and animated heating coils.
       Updated its item icon and replaced the vanilla technology icon with matching furnace artwork.
     - Redesigned Water Condenser R2 with twin fans, staged cooling, and Apatitium details.
-      Updated its item icon and added matching angled technology artwork.
     - Updated Refinery R1 technology artwork with a matching three-quarter view.
     - Redesigned Refinery R2 with gold vessel armor, graphite towers, and four directional views.
       Added turbulent blue-core burner flames with independent flicker and subtle rim lighting.
-      Updated its item icon and added matching technology artwork.
     - Redesigned Chemical Machine R2 with Apatitium details and a reaction animation.
-      Updated its item icon and technology artwork.
     - Updated Advanced Ore Processing R2 artwork to match the new Heat Forge and Cast Chamber.
     - Redesigned Compressor R2 with Apatitium details. Updated its animations, icon, and shared
       Advanced Clean Products technology artwork.

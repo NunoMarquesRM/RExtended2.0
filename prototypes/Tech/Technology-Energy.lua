@@ -143,7 +143,7 @@ data:extend({
         {create_unlock_recipe("solar-panel-r5")}
     ),
     -- Energy Accumulator R1
-    create_tech("energy-accumulator-r1", "Energy/Electric-Energy-Acumulators-R1", 256, "c-h-a",
+    create_tech("energy-accumulator-r1", "Energy/Advanced-Accumulator-R2", 256, "c-h-a",
         {"electric-energy-accumulators", "lithium-r1", "advanced-intermediate-products-r2"},
         {
             count = 500,
@@ -160,7 +160,7 @@ data:extend({
         }
     ),
     -- Energy Accumulator R2
-    create_tech("energy-accumulator-r2", "Energy/Electric-Energy-Acumulators-R3", 256, "c-h-b",
+    create_tech("energy-accumulator-r2", "Energy/High-Capacity-Accumulator-R3", 256, "c-h-b",
         {"energy-accumulator-r1", "advanced-intermediate-products-r3", "utility-science-pack"},
         {
             count = 1000,

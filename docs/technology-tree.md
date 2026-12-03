@@ -87,9 +87,8 @@ Electric Furnace R1 + Refined Coal R1 + Chemical Science Pack ── Advanced Fo
 Advanced Formation Furnace + Advanced Intermediate Products + Production Science Pack
    └── Advanced Ore Processing R1 ── Advanced Ore Processing R2
 
-Electric Furnace R1 ── Machinery R1 ──┐
-                                      ├── Advanced Half Assembler R2
-Electric Furnace R2 ── Machinery R2 ──┘
+Electric Furnace R1 ── Machinery R1 ── Machinery R2 ── Advanced Compact Craft Machine
+Electric Furnace R2 ──────────────────┘
                        Machinery R1 ── Water Product R1 ── Advanced Water R2
 
 Electric Furnace R2 ── Machinery R2 ── Machinery R3
@@ -146,18 +145,18 @@ Tech details and recipe unlocks:
   - Research costs 100 Automation, Logistic, and Chemical science packs at 20 seconds per unit.
   - Electric Steel Furnace: 2 steel furnaces, 5 electronic circuits, 5 reinforced iron plates, and 3 reinforced copper gears; 3.5 seconds.
   - Electric Furnace R1 supplies the reinforced-material prerequisites; Chemical Science Pack introduces the required blue science.
-- **Machinery R1** (Electric Furnace R1): Half Assembler R1.
+- **Machinery R1** (Electric Furnace R1): Compact Craft Machine.
   - Compact Craft Machine research costs 100 Automation science packs at 25 seconds per unit.
   - Its recipe uses 5 reinforced iron gears, 5 reinforced copper gears, and 5 electronic circuits; crafting takes 5 seconds.
 - **Machinery R2** (Machinery R1 + Electric Furnace R2 + Advanced Intermediate Products): Craft Machine R1.
   - Craft Machine research costs 200 Automation and Logistic science packs at 25 seconds per unit.
   - Recipe: 3 Compact Craft Machines, 1 Machine Casing, 2 Electronic Components, and 2 Fuses; 5 seconds.
   - Advanced Intermediate Products unlocks the Azurium casing and fuses first. Its path through Silicon Processing, Refined Coal, and Clean Products already covers Automation 2.
-- **Machinery R3** (Automation 3 + Machinery R2 + Advanced Intermediate Products 3 + Utility Science Pack): Assembler R2.
+- **Machinery R3** (Automation 3 + Machinery R2 + Advanced Intermediate Products 3 + Utility Science Pack): Advanced Craft Machine.
   - Advanced Craft Machine research costs 500 Automation, Logistic, Chemical, Production, and Utility science packs at 30 seconds per unit.
   - Recipe: 1 Craft Machine R1, 1 Elite Machine Casing, 3 Elite Electronic Components, 4 Elite Fuses, 5 electric engine units, and 10 steel plates; 5 seconds.
   - Advanced Intermediate Products 3 supplies Amazonium and the Elite intermediates. Utility Science Pack covers Electric Engines and Processing Units through its research path. Production science is already covered upstream.
-- **Advanced Half Assembler R2** (Machinery R2 + Advanced Intermediate Products 2 + Production Science Pack + Utility Science Pack): Half Assembler R2.
+- **Advanced Compact Craft Machine** (Machinery R2 + Advanced Intermediate Products 2 + Production Science Pack + Utility Science Pack): Advanced Compact Craft Machine.
   - Advanced Compact Craft Machine research costs 500 Automation, Logistic, Chemical, Production, and Utility science packs at 40 seconds per unit.
   - Recipe: 1 Compact Craft Machine, 1 Advanced Machine Casing, 2 Advanced Electronic Components, 2 Advanced Fuses, and 10 steel plates; 5 seconds.
   - Machinery R2 already requires Machinery R1, so no separate Machinery R1 link is needed. The material and science prerequisites explicitly cover the Apatitium parts and purple/yellow packs.
@@ -288,7 +287,7 @@ Tech details and recipe unlocks:
   - Research costs 1,500 of all seven science packs at 40 seconds per unit.
   - Recipe: 2 vanilla Centrifuges, 1 Elite Machine Casing, and 2 Elite Fuses; 4 seconds.
   - Advanced Intermediate Products 3 supplies the Amazonium parts. Military Science Pack and Space Science Pack explicitly supply the corresponding science packs; the space research path also supplies Utility Science Pack, while Kovarex covers Production Science Pack.
-- **Warehouse Technology** (Advanced Intermediate Products + Chemical Science Pack): Warehouse R1.
+- **Warehouse Technology** (Advanced Intermediate Products + Chemical Science Pack): Elite Warehouse.
   - Research costs 750 Automation, Logistic, and Chemical science packs at 20 seconds per unit.
   - Recipe: 10 Steel Chests, 25 Reinforced Iron Plates, 2 Machine Casings, and 5 Electronic Components; crafting takes 0.5 seconds.
   - Advanced Intermediate Products covers Azurium parts and reinforced materials; Chemical Science Pack guarantees blue science.
@@ -306,11 +305,11 @@ Tech details and recipe unlocks:
   - Research costs 500 of all seven science packs at 30 seconds per unit.
   - Recipe: 3 Advanced Storage Tanks, 50 vanilla pipes, 1 Elite Machine Casing, and 2 Elite Fuses; 4 seconds. Capacity is 5 million fluid units.
   - Advanced Intermediate Products 3 supplies the Amazonium parts. The preceding tank research covers Military and Production science, and the Space Science Pack research path covers Utility science.
-- **Electric Mining R2** (Electric Mining Drill + Advanced Intermediate Products 2): Mining Drill R2.
+- **Electric Mining R2** (Electric Mining Drill + Advanced Intermediate Products 2): Advanced Electric Mining Drill.
   - Research costs 400 Automation and Logistic science packs at 30 seconds per unit.
   - Recipe: 1 vanilla Electric Mining Drill, 1 Advanced Machine Casing, and 2 Advanced Fuses; 2 seconds.
   - The vanilla drill research guarantees the predecessor machine. Advanced Intermediate Products 2 supplies the Apatitium parts and covers Automation 2 transitively. This research consumes red and green science, and its material prerequisite places it after Chemical science.
-- **Electric Mining R3** (Electric Mining R2 + Advanced Intermediate Products 3 + Military Science Pack): Mining Drill R3.
+- **Electric Mining R3** (Electric Mining R2 + Advanced Intermediate Products 3 + Military Science Pack): Elite Electric Mining Drill.
   - Research costs 600 Automation, Logistic, Chemical, Production, and Military science packs at 25 seconds per unit.
   - Recipe: 1 Advanced Electric Mining Drill, 2 Elite Fuses, 5 Reinforced Iron Plates, 5 Reinforced Copper Plates, and 5 Cables; 2 seconds.
   - Advanced Intermediate Products 3 supplies Amazonium fuses and covers Production Science Pack through Lithium and Advanced Ore Processing R1. Military Science Pack supplies the corresponding science pack; the predecessor drill already contains the Advanced Machine Casing.

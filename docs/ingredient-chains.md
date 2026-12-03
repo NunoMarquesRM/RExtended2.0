@@ -15,7 +15,7 @@ Solar Cell
    │             ├── Coal
    │             └── Pressurized Water
    │                    └── Water
-   ├── Electric Component
+   ├── Electronic Component
    │      ├── Reinforced Iron Plate
    │      │      ├── Iron Plate
    │      │      ├── Glue
@@ -222,8 +222,9 @@ Battery R1
           │      ├── Copper Ore
           │      └── Pressurized Water
           └── OR Molten Copper Casting
-                 └── Molten Copper
-                        └── Clean Copper
+                 ├── Molten Copper
+                 │      └── Clean Copper
+                 └── Pressurized Water
 ```
 
 ## Oil Processing Routes
