@@ -1,15 +1,19 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.5.9
-Date: 01.12.2026
-  Changes:
+Date: 04.12.2026
+  Features:
+    - Added Formation Furnace Electric R2 with crafting speed 4 and 700 kW power consumption.
+      Its upgrade recipe uses the previous furnace and Apatitium-tier intermediates.
+      Added Advanced Formation Furnace 2 research with production and utility science.
   Bugfixes:
     - Fixed detached east and west fluid fittings on the Advanced Electric Mining Drill.
     - Fixed detached east and west fluid connectors on Chemical Machine R1.
     - Fixed east and west facing pipe alignment and overlap on Refinery R1.
   Graphics:
-    - Redesigned Boiler R2 with a rounded steel vessel, copper pipework, and a visible firebox.
-      Added dedicated side inlets with contoured steel mounts and copper retaining bands.
-      Created distinct insulated steam outlets for rotated connections.
+    - Redesigned Advanced Centrifuge with Amazonium containment rings and particle separation.
+    - Added Apatitium furnace artwork and a matching icon for Formation Furnace Electric R2.
+    - Redesigned Boiler R3 with Apatitium armor, cyan pressure channels, and integrated controls.
+    - Redesigned Boiler R2 with a rounded steel vessel, copper pipework, and an animated firebox.
     - Redesigned Steam Engine R3 with paired cylinder banks and Apatitium protective panels.
     - Redesigned Steam Engine R2 with grouped pistons, a copper flywheel, and a governor.
     - Redesigned the High-Capacity Accumulator with Amazonium cells and integrated Elite Fuses.
@@ -550,11 +554,11 @@ Date: 17.10.2026
 Version: 2.1.3
 Date: 17.10.2026
   Optimizations:
-    - Refactored technologies code for Energy, Robots, Machinery and Railword
+    - Refactored technologies code for Energy, Robots, Machinery and Railworld
   Changes:
     - Changed technologies prerequisites, ingredients and time for: Energy, Robots, Machinery and
-      Railword
-    - Changed electric steel furnance mining time from 1 to 0.5
+      Railworld
+    - Changed electric steel furnace mining time from 1 to 0.5
     - Updated credits references
     - Changed category image for machinery extended, components and fluids
 ---------------------------------------------------------------------------------------------------
@@ -562,13 +566,13 @@ Version: 2.1.2
 Date: 17.10.2026
   Balancing:
     - Energy consumption and Pollution:
-      - Assemblers, ChemicalMachines, Compressors, Furnances, Mining Drills, Washer Chambers, Cast
-        Chambers, Refineries, Water Condensors, Heat Forges, Mixer, Formation Furnances and
+      - Assemblers, ChemicalMachines, Compressors, Furnaces, Mining Drills, Washer Chambers, Cast
+        Chambers, Refineries, Water Condensers, Heat Forges, Mixer, Formation Furnaces and
         Enrichment Chamber
   Changes:
     - Added upgrade entities for:
-      - Assemblers, ChemicalMachines, Compressors, Furnances, Mining Drills, Washer Chambers, Water
-        Condensors, Refineries, Cast Chamber and Heat Forge
+      - Assemblers, ChemicalMachines, Compressors, Furnaces, Mining Drills, Washer Chambers, Water
+        Condensers, Refineries, Cast Chamber and Heat Forge
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 16.10.2026

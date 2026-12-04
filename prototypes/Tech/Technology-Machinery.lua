@@ -544,7 +544,7 @@ data:extend({
         {create_unlock_recipe("half-assembler-r2")}
     ),
     -- Advanced Centrifuge
-    create_tech("centrifuge-tech-r2", "Machinery/n-48", 128, "a-k-a",
+    create_tech("centrifuge-tech-r2", "Machinery/Advanced-Centrifuge-R2", 256, "a-k-a",
         {
             "nuclear-power", "kovarex-enrichment-process", "advanced-intermediate-products-r3",
             "military-science-pack", "space-science-pack"

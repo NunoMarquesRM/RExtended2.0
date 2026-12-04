@@ -12,6 +12,9 @@ data:extend({
     create_machinery_item("formation-furnace-electric-r1",
         "__RExtended__/graphics/icons/Machinery/Furnaces/Electric-Formation-Furnace-R1.png",
         256, "machinery-formation", "d-b-a", 50),
+    create_machinery_item("formation-furnace-electric-r2",
+        "__RExtended__/graphics/icons/Machinery/Furnaces/Electric-Formation-Furnace-R2.png",
+        256, "machinery-formation", "d-b-b", 50),
 
     create_machinery_recipe("electric-stone-furnace", 0.5, false,
         {
@@ -47,6 +50,16 @@ data:extend({
             {type = "item", name = "cable-r1", amount = 10}
         },
         {{type = "item", name = "formation-furnace-electric-r1", amount = 1}}
+    ),
+    create_machinery_recipe("formation-furnace-electric-r2", 8, false,
+        {
+            {type = "item", name = "formation-furnace-electric-r1", amount = 1},
+            {type = "item", name = "machine-case-r2", amount = 1},
+            {type = "item", name = "electric-component-r2", amount = 2},
+            {type = "item", name = "fuse-r2", amount = 2},
+            {type = "item", name = "clean-steel-r1", amount = 5}
+        },
+        {{type = "item", name = "formation-furnace-electric-r2", amount = 1}}
     ),
 
 })
@@ -247,7 +260,7 @@ data:extend({stone_r2,
         working_sound = { sound = { filename = "__base__/sound/furnace.ogg" } },
         resistances = {{ type = "fire", percent = 100 }},
         collision_box = {{-1.2, -1.2}, {1.2, 1.2}},
-        selection_box = {{-1.5, -1.5}, {1.5, 1.5}},    
+        selection_box = {{-1.5, -1.5}, {1.5, 1.5}},
         crafting_categories = {"red-furnace"},
         energy_usage = "350kW",
         ingredient_count = 2,
@@ -283,6 +296,85 @@ data:extend({stone_r2,
                     scale = 0.363
                 }
             }}
+        },
+        fast_replaceable_group = "furnace"
+    },
+    {-- Formation Furnace Electric R2
+        type = "assembling-machine",
+        name = "formation-furnace-electric-r2",
+        icon = "__RExtended__/graphics/icons/Machinery/Furnaces/Electric-Formation-Furnace-R2.png",
+        icon_size = 256,
+        flags = {"placeable-neutral", "placeable-player", "player-creation"},
+        minable = {mining_time = 1, result = "formation-furnace-electric-r2"},
+        max_health = 400,
+        corpse = "medium-remnants",
+        open_sound = { filename = "__base__/sound/machine-open.ogg", volume = 0.85 },
+        close_sound = { filename = "__base__/sound/machine-close.ogg", volume = 0.75 },
+        module_slots = 3,
+        module_specification = {
+            module_info_icon_shift = {0, 0.2},
+            module_info_multi_row_initial_height_modifier = -0.3
+        },
+        allowed_effects = add_quality_effect_if_available(
+            {"consumption", "speed", "productivity", "pollution"}
+        ),
+        working_sound = { sound = { filename = "__base__/sound/furnace.ogg" } },
+        resistances = {{ type = "fire", percent = 100 }},
+        collision_box = {{-1.2, -1.2}, {1.2, 1.2}},
+        selection_box = {{-1.5, -1.5}, {1.5, 1.5}},
+        crafting_categories = {"red-furnace"},
+        energy_usage = "700kW",
+        ingredient_count = 2,
+        crafting_speed = 4,
+        energy_source = {
+            type = "electric",
+            usage_priority = "secondary-input",
+            emissions_per_minute = { pollution = 3.5 }
+        },
+        graphics_set = {
+            animation = {
+                filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Formation-Furnace-R2-Idle.png",
+                priority = "extra-high",
+                width = 384,
+                height = 384,
+                frame_count = 1,
+                line_length = 1,
+                shift = {0.46875, -0.46875 },
+                scale = 0.363
+            },
+            working_visualisations = {
+                {
+                    always_draw = false,
+                    constant_speed = true,
+                    animation = {
+                        filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Formation-Furnace-R2-Working.png",
+                        priority = "extra-high",
+                        width = 384,
+                        height = 384,
+                        frame_count = 48,
+                        line_length = 8,
+                        animation_speed = 0.4,
+                        shift = {0.46875, -0.46875},
+                        scale = 0.363
+                    }
+                },
+                {
+                    always_draw = false,
+                    constant_speed = true,
+                    animation = {
+                        filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Formation-Furnace-R2-Working-Glow.png",
+                        priority = "extra-high",
+                        width = 384,
+                        height = 384,
+                        frame_count = 48,
+                        line_length = 8,
+                        animation_speed = 0.4,
+                        draw_as_glow = true,
+                        shift = {0.46875, -0.46875},
+                        scale = 0.363
+                    }
+                }
+            }
         },
         fast_replaceable_group = "furnace"
     }

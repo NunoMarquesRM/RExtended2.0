@@ -28,7 +28,7 @@ data:extend({
     create_machinery_item("beacon-r1", "__RExtended__/graphics/icons/Machinery/Bulk/Beacon-Elite-R1.png",
         256, "machinery-lab", "g-c-a", 25),
     create_machinery_item("centrifuge-r2", "__RExtended__/graphics/icons/Machinery/Bulk/Centrifuge-R2.png",
-        64, "machinery-mix", "c-c", 50),
+        256, "machinery-mix", "c-c", 50),
 
     create_machinery_recipe("mixer-r1", 7, false,
         {
@@ -284,7 +284,7 @@ data:extend({
         type = "assembling-machine",
         name = "centrifuge-r2",
         icon = "__RExtended__/graphics/icons/Machinery/Bulk/Centrifuge-R2.png",
-        icon_size = 64,
+        icon_size = 256,
         flags = {"placeable-neutral", "placeable-player", "player-creation"},
         minable = {mining_time = 0.1, result = "centrifuge-r2"},
         fast_replaceable_group = "centrifuge",
@@ -303,10 +303,61 @@ data:extend({
         energy_source = {type = "electric", usage_priority = "secondary-input", emissions_per_minute = { pollution = 15 }},
         graphics_set = {
             animation = {
-                south = { filename = "__RExtended__/graphics/entity/Machinery/Bulk/Centrifuge-R2.png", width = 256, height = 256, shift = {0.34375, -0.5}, scale = 0.5, frame_count = 32, line_length = 8, animation_speed=0.1 },
-                west  = { filename = "__RExtended__/graphics/entity/Machinery/Bulk/Centrifuge-R2.png", width = 256, height = 256, shift = {0.34375, -0.5}, scale = 0.5, frame_count = 32, line_length = 8, animation_speed=0.1 },
-                north = { filename = "__RExtended__/graphics/entity/Machinery/Bulk/Centrifuge-R2.png", width = 256, height = 256, shift = {0.34375, -0.5}, scale = 0.5, frame_count = 32, line_length = 8, animation_speed=0.1 },
-                east  = { filename = "__RExtended__/graphics/entity/Machinery/Bulk/Centrifuge-R2.png", width = 256, height = 256, shift = {0.34375, -0.5}, scale = 0.5, frame_count = 32, line_length = 8, animation_speed=0.1 }
+                north = {
+                    filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Idle.png",
+                    priority = "extra-high",
+                    width = 384, height = 384,
+                    frame_count = 1, line_length = 1,
+                    shift = {0, -0.25}, scale = 0.3125
+                },
+                east = {
+                    filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Idle.png",
+                    priority = "extra-high",
+                    width = 384, height = 384,
+                    frame_count = 1, line_length = 1,
+                    shift = {0, -0.25}, scale = 0.3125
+                },
+                south = {
+                    filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Idle.png",
+                    priority = "extra-high",
+                    width = 384, height = 384,
+                    frame_count = 1, line_length = 1,
+                    shift = {0, -0.25}, scale = 0.3125
+                },
+                west = {
+                    filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Idle.png",
+                    priority = "extra-high",
+                    width = 384, height = 384,
+                    frame_count = 1, line_length = 1,
+                    shift = {0, -0.25}, scale = 0.3125
+                },
+            },
+            working_visualisations = {
+                {
+                    always_draw = false,
+                    constant_speed = true,
+                    animation = {
+                        filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Working.png",
+                        priority = "extra-high",
+                        width = 384, height = 384,
+                        frame_count = 64, line_length = 8,
+                        animation_speed = 0.4,
+                        shift = {0, -0.25}, scale = 0.3125
+                    }
+                },
+                {
+                    always_draw = false,
+                    constant_speed = true,
+                    animation = {
+                        filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Working-Glow.png",
+                        priority = "extra-high",
+                        width = 384, height = 384,
+                        frame_count = 64, line_length = 8,
+                        animation_speed = 0.4,
+                        draw_as_glow = true,
+                        shift = {0, -0.25}, scale = 0.3125
+                    }
+                },
             }
         },
         open_sound = { filename = "__base__/sound/machine-open.ogg", volume = 0.85 },
