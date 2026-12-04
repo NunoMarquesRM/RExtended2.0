@@ -84,6 +84,8 @@ Initial Products
                  └── Clean Products ── Refined Coal R1
 
 Electric Furnace R1 + Refined Coal R1 + Chemical Science Pack ── Advanced Formation Furnace
+Advanced Formation Furnace + Advanced Intermediate Products 2
+   + Production Science Pack + Utility Science Pack ── Advanced Formation Furnace 2
 Advanced Formation Furnace + Advanced Intermediate Products + Production Science Pack
    └── Advanced Ore Processing R1 ── Advanced Ore Processing R2
 
@@ -175,6 +177,10 @@ Tech details and recipe unlocks:
   - Research costs 200 Automation, Logistic, and Chemical science packs at 25 seconds per unit.
   - Electric Formation Furnace: 10 reinforced coal plates, 10 reinforced iron plates, 10 reinforced copper plates, 10 reinforced components, and 10 Cable; 6 seconds.
   - Its material unlocks are covered; Chemical Science Pack explicitly supplies the blue science prerequisite.
+- **Advanced Formation Furnace 2** (Advanced Formation Furnace + Advanced Intermediate Products 2 + Production Science Pack + Utility Science Pack): Electric Formation Furnace R2.
+  - Research costs 500 Automation, Logistic, Chemical, Production, and Utility science packs at 30 seconds per unit.
+  - Recipe: 1 Electric Formation Furnace R1, 1 Advanced Machine Casing, 2 Advanced Electronic Components, 2 Advanced Fuses, and 5 Clean Steel; 8 seconds.
+  - The furnace has 400 health, crafting speed 4, 700 kW power consumption, and 3.5 pollution per minute.
 - **Advanced Ore Processing R1** (Advanced Formation Furnace + Advanced Intermediate Products + Production Science Pack): Heat Forge Chamber R1, Cast Chamber R1, molten iron/copper/steel, and molten metal plate recipes.
   - Research costs 500 Automation, Logistic, Chemical, and Production science packs at 30 seconds per unit.
   - Heat Forge R1: 1 Machine Casing, 5 Electronic Components, 2 Fuses, and 10 pipes; 7 seconds.

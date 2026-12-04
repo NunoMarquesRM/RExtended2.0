@@ -57,13 +57,13 @@ data:extend({
         {{type = "item", name = "boiler-r3", amount = 1}}
     ),
 
-    create_boiler_item("boiler-r2", "R2", 32, "b-a"),
-    create_boiler_item("boiler-r3", "R3", 64, "b-b")
+    create_boiler_item("boiler-r2", "Boiler-R2", 256, "b-a"),
+    create_boiler_item("boiler-r3", "Boiler-R3", 256, "b-b")
 })
 
 --- Boiler R2
 local br2 = setup_boiler_entity(table.deepcopy(data.raw["boiler"]["boiler"]),
-    "boiler-r2", "R2", 32, 350, "15MW")
+    "boiler-r2", "Boiler-R2", 256, 350, "15MW")
 
 br2.collision_box = {{-1.2, -1.2}, {1.2, 1.2}}
 br2.selection_box = {{-1.5, -1.5}, {1.5, 1.5}}
@@ -87,6 +87,70 @@ br2.output_fluid_box = {
     production_type = "output",
     filter = "steam"
 }
+-- Keep the painted north mouth; the south water sleeve overlaps its receiving collar.
+br2.fluid_box.pipe_covers.north = util.empty_sprite()
+br2.fluid_box.pipe_covers.south = pipe_r2_covers().south
+br2.output_fluid_box.pipe_covers.north = util.empty_sprite()
+br2.output_fluid_box.pipe_covers.south = util.empty_sprite()
+br2.fluid_box.pipe_picture = {
+    north = util.empty_sprite(),
+    east = {
+        filename = "__RExtended__/graphics/entity/Pipes/Boiler-R2-Connector-East.png",
+        priority = "extra-high",
+        width = 256,
+        height = 256,
+        scale = 0.25,
+        shift = {-1, 0}
+    },
+    south = {
+        filename = "__RExtended__/graphics/entity/Pipes/Boiler-R2-Water-Connector-South.png",
+        priority = "extra-high",
+        width = 256,
+        height = 256,
+        scale = 0.25,
+        shift = {0, -1}
+    },
+    west = {
+        filename = "__RExtended__/graphics/entity/Pipes/Boiler-R2-Connector-West.png",
+        priority = "extra-high",
+        width = 256,
+        height = 256,
+        scale = 0.25,
+        shift = {1, 0}
+    }
+}
+br2.fluid_box.secondary_draw_orders = {east = 2, west = 2, south = 2}
+-- As on Steam Engine R2, show a closed cover when this inlet has no external pipe.
+br2.fluid_box.always_draw_covers = true
+-- Steam has its own pressure collars; the selected sprite follows the rotated output port.
+br2.output_fluid_box.pipe_picture = {
+    north = util.empty_sprite(),
+    east = {
+        filename = "__RExtended__/graphics/entity/Pipes/Boiler-R2-Steam-Output-East.png",
+        priority = "extra-high",
+        width = 256,
+        height = 256,
+        scale = 0.25,
+        shift = {-1, 0}
+    },
+    south = {
+        filename = "__RExtended__/graphics/entity/Pipes/Boiler-R2-Steam-Output-South.png",
+        priority = "extra-high",
+        width = 256,
+        height = 256,
+        scale = 0.25,
+        shift = {0, -1}
+    },
+    west = {
+        filename = "__RExtended__/graphics/entity/Pipes/Boiler-R2-Steam-Output-West.png",
+        priority = "extra-high",
+        width = 256,
+        height = 256,
+        scale = 0.25,
+        shift = {1, 0}
+    }
+}
+br2.output_fluid_box.secondary_draw_orders = {east = 3, west = 3, south = 3}
 br2.energy_source = {
     type = "burner",
     fuel_categories = {"chemical"},
@@ -95,137 +159,166 @@ br2.energy_source = {
     emissions_per_minute = { pollution = 125 },
     smoke = {{
         name = "smoke",
-        north_position = {-0.125, -1},
-        south_position = {-0.125, -1},
-        east_position = {-0.125, -1},
-        west_position = {-0.125, -1},
-        height = 1,
-        deviation = {0.1, 0.1},
-        frequency = 25
+        -- All four views share the same body: native pixel (102, 50), scale 0.35.
+        north_position = {-0.984375, -1.703125},
+        south_position = {-0.984375, -1.703125},
+        east_position = {-0.984375, -1.703125},
+        west_position = {-0.984375, -1.703125},
+        deviation = {0.025, 0.025},
+        frequency = 15,
+        starting_vertical_speed = 0.035,
+        starting_frame_deviation = 60
     }}
 }
+-- Both working layers follow the native boiler burning state.
+br2.fire_flicker_enabled = false
+br2.fire_glow_flicker_enabled = false
 br2.pictures = {
     north = {
         structure = {
             layers = {{
-                filename = "__RExtended__/graphics/entity/Energy/Boiler/r2.png",
+                filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Base.png",
                 priority = "extra-high",
-                width = 256,
-                height = 256,
-                shift = {0.25, -0.1},
-                scale = 0.5
+                width = 384,
+                height = 384,
+                shift = {0, -0.15},
+                scale = 0.35
             }}
         },
         fire = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-idle.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Working.png",
             priority = "extra-high",
-            width = 269,
-            height = 221,
-            shift = util.by_pixel(-1.25, 5.25),
-            scale = 0
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35
         },
         fire_glow = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-shadow.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Fire-Glow.png",
             priority = "extra-high",
-            width = 274,
-            height = 164,
-            scale = 0,
-            shift = util.by_pixel(20.5, 9),
-            draw_as_shadow = false
+            width = 64,
+            height = 44,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {-0.1859375, 0.834375},
+            scale = 0.35,
+            draw_as_glow = true
         }
     },
     east = {
         structure = {
             layers = {{
-                filename = "__RExtended__/graphics/entity/Energy/Boiler/r2.png",
+                filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Base.png",
                 priority = "extra-high",
-                width = 256,
-                height = 256,
-                shift = {0.25, -0.1},
-                scale = 0.5
+                width = 384,
+                height = 384,
+                shift = {0, -0.15},
+                scale = 0.35
             }}
         },
         fire = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-idle.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Working.png",
             priority = "extra-high",
-            width = 269,
-            height = 221,
-            shift = util.by_pixel(-1.25, 5.25),
-            scale = 0
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35
         },
         fire_glow = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-shadow.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Fire-Glow.png",
             priority = "extra-high",
-            width = 274,
-            height = 164,
-            scale = 0,
-            shift = util.by_pixel(20.5, 9),
-            draw_as_shadow = false
+            width = 64,
+            height = 44,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {-0.1859375, 0.834375},
+            scale = 0.35,
+            draw_as_glow = true
         }
     },
     south = {
         structure = {
             layers = {{
-                filename = "__RExtended__/graphics/entity/Energy/Boiler/r2.png",
+                filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Base.png",
                 priority = "extra-high",
-                width = 256,
-                height = 256,
-                shift = {0.25, -0.1},
-                scale = 0.5
+                width = 384,
+                height = 384,
+                shift = {0, -0.15},
+                scale = 0.35
             }}
         },
         fire = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-idle.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Working.png",
             priority = "extra-high",
-            width = 269,
-            height = 221,
-            shift = util.by_pixel(-1.25, 5.25),
-            scale = 0
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35
         },
         fire_glow = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-shadow.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Fire-Glow.png",
             priority = "extra-high",
-            width = 274,
-            height = 164,
-            scale = 0,
-            shift = util.by_pixel(20.5, 9),
-            draw_as_shadow = false
+            width = 64,
+            height = 44,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {-0.1859375, 0.834375},
+            scale = 0.35,
+            draw_as_glow = true
         }
     },
     west = {
         structure = {
             layers = {{
-                filename = "__RExtended__/graphics/entity/Energy/Boiler/r2.png",
+                filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Base.png",
                 priority = "extra-high",
-                width = 256,
-                height = 256,
-                shift = {0.25, -0.1},
-                scale = 0.5
+                width = 384,
+                height = 384,
+                shift = {0, -0.15},
+                scale = 0.35
             }}
         },
         fire = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-idle.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Working.png",
             priority = "extra-high",
-            width = 269,
-            height = 221,
-            shift = util.by_pixel(-1.25, 5.25),
-            scale = 0
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35
         },
         fire_glow = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-shadow.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R2-Fire-Glow.png",
             priority = "extra-high",
-            width = 274,
-            height = 164,
-            scale = 0,
-            shift = util.by_pixel(20.5, 9),
-            draw_as_shadow = false
+            width = 64,
+            height = 44,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {-0.1859375, 0.834375},
+            scale = 0.35,
+            draw_as_glow = true
         }
     }
 }
 
 --- Boiler R3
 local br3 = setup_boiler_entity(table.deepcopy(data.raw["boiler"]["boiler"]),
-    "boiler-r3", "R3", 64, 350, "60MW")
+    "boiler-r3", "Boiler-R3", 256, 350, "60MW")
 
 br3.collision_box = {{-1.2, -1.2}, {1.2, 1.2}}
 br3.selection_box = {{-1.5, -1.5}, {1.5, 1.5}}
@@ -258,114 +351,155 @@ br3.energy_source = {
     emissions_per_minute = { pollution = 333 },
     smoke = {{
         name = "smoke",
-        north_position = {-0.75, -2.25},
-        deviation = {0.1, 0.1},
-        frequency = 20.0
+        -- The shared body has its chimney mouth at native pixel (103, 39).
+        north_position = {-0.9734375, -1.8234375},
+        south_position = {-0.9734375, -1.8234375},
+        east_position = {-0.9734375, -1.8234375},
+        west_position = {-0.9734375, -1.8234375},
+        deviation = {0.025, 0.025},
+        frequency = 18,
+        starting_vertical_speed = 0.045,
+        starting_frame_deviation = 60
     }}
 }
+-- Reuse the approved water/steam fitting and disconnected-cover logic.
+br3.fluid_box.pipe_covers = table.deepcopy(br2.fluid_box.pipe_covers)
+br3.fluid_box.pipe_picture = table.deepcopy(br2.fluid_box.pipe_picture)
+br3.fluid_box.secondary_draw_orders = table.deepcopy(br2.fluid_box.secondary_draw_orders)
+br3.fluid_box.always_draw_covers = true
+br3.output_fluid_box.pipe_covers = table.deepcopy(br2.output_fluid_box.pipe_covers)
+br3.output_fluid_box.pipe_picture = table.deepcopy(br2.output_fluid_box.pipe_picture)
+br3.output_fluid_box.secondary_draw_orders = table.deepcopy(br2.output_fluid_box.secondary_draw_orders)
+-- Native burning activity controls the synchronized normal and emissive layers.
+br3.fire_flicker_enabled = false
+br3.fire_glow_flicker_enabled = false
 br3.pictures = {
     north = {
         structure = {
             layers ={{
-                filename = "__RExtended__/graphics/entity/Energy/Boiler/r3.png",
-                priority = "extra-high", width = 256, height = 256, scale=0.5,
-                shift = {0.375, -0.25}
+                filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Base.png",
+                priority = "extra-high", width = 384, height = 384, scale = 0.35,
+                shift = {0, -0.15}
             }}
         },
         fire = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-idle.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Working.png",
             priority = "extra-high",
-            width = 269,
-            height = 221,
-            shift = util.by_pixel(-1.25, 5.25),
-            scale = 0
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35
         },
         fire_glow = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-shadow.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Working-Glow.png",
             priority = "extra-high",
-            width = 274,
-            height = 164,
-            scale = 0,
-            shift = util.by_pixel(20.5, 9),
-            draw_as_shadow = false
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35,
+            draw_as_glow = true
         }
     },
     east = {
         structure = {
             layers = {{
-                filename = "__RExtended__/graphics/entity/Energy/Boiler/r3.png",
-                priority = "extra-high", width = 256, height = 256, scale=0.5,
-                shift = {0.375, -0.25}
+                filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Base.png",
+                priority = "extra-high", width = 384, height = 384, scale = 0.35,
+                shift = {0, -0.15}
             }}
         },
         fire = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-idle.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Working.png",
             priority = "extra-high",
-            width = 269,
-            height = 221,
-            shift = util.by_pixel(-1.25, 5.25),
-            scale = 0
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35
         },
         fire_glow = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-shadow.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Working-Glow.png",
             priority = "extra-high",
-            width = 274,
-            height = 164,
-            scale = 0,
-            shift = util.by_pixel(20.5, 9),
-            draw_as_shadow = false
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35,
+            draw_as_glow = true
         }
     },
     south = {
         structure = {
             layers = {{
-                filename = "__RExtended__/graphics/entity/Energy/Boiler/r3.png",
-                priority = "extra-high", width = 256, height = 256, scale=0.5,
-                shift = {0.375, -0.25}
+                filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Base.png",
+                priority = "extra-high", width = 384, height = 384, scale = 0.35,
+                shift = {0, -0.15}
             }}
         },
         fire = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-idle.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Working.png",
             priority = "extra-high",
-            width = 269,
-            height = 221,
-            shift = util.by_pixel(-1.25, 5.25),
-            scale = 0
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35
         },
         fire_glow = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-shadow.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Working-Glow.png",
             priority = "extra-high",
-            width = 274,
-            height = 164,
-            scale = 0,
-            shift = util.by_pixel(20.5, 9),
-            draw_as_shadow = false
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35,
+            draw_as_glow = true
         }
     },
     west = {
         structure = {
             layers = {{
-                filename = "__RExtended__/graphics/entity/Energy/Boiler/r3.png",
-                priority = "extra-high", width = 256, height = 256, scale=0.5,
-                shift = {0.375, -0.25}
+                filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Base.png",
+                priority = "extra-high", width = 384, height = 384, scale = 0.35,
+                shift = {0, -0.15}
             }}
         },
         fire = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-idle.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Working.png",
             priority = "extra-high",
-            width = 269,
-            height = 221,
-            shift = util.by_pixel(-1.25, 5.25),
-            scale = 0
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35
         },
         fire_glow = {
-            filename = "__base__/graphics/entity/boiler/boiler-N-shadow.png",
+            filename = "__RExtended__/graphics/entity/Energy/Boiler/Boiler-R3-Working-Glow.png",
             priority = "extra-high",
-            width = 274,
-            height = 164,
-            scale = 0,
-            shift = util.by_pixel(20.5, 9),
-            draw_as_shadow = false
+            width = 384,
+            height = 384,
+            frame_count = 32,
+            line_length = 8,
+            animation_speed = 0.4,
+            shift = {0, -0.15},
+            scale = 0.35,
+            draw_as_glow = true
         }
     }
 }

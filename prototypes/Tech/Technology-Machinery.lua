@@ -738,5 +738,24 @@ data:extend({
             create_unlock_recipe("formation-furnace-electric-r1"),
             create_unlock_recipe("clean-steel-r1-v2")
         }
+    ),
+    -- Advanced Formation Furnace 2
+    create_tech("adv-formation-furnace-r2", "Machinery/Advanced-Formation-Furnace-R2", 256, "a-f-f",
+        {
+            "adv-formation-furnace-r1", "advanced-intermediate-products-r2",
+            "production-science-pack", "utility-science-pack"
+        },
+        {
+            count = 500,
+            ingredients = {
+                {science_packs.red, 1},
+                {science_packs.green, 1},
+                {science_packs.blue, 1},
+                {science_packs.purple, 1},
+                {science_packs.yellow, 1}
+            },
+            time = 30
+        },
+        {create_unlock_recipe("formation-furnace-electric-r2")}
     )
 })

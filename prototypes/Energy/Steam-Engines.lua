@@ -46,7 +46,7 @@ data:extend({
 
 local function setup_steam_engine_entity(entity, name, tier, max_health, effectivity, base_area, mining_time)
     entity.name = name
-    entity.icon = "__RExtended__/graphics/icons/Energy/Steam-engines/" .. tier .. ".png"
+    entity.icon = "__RExtended__/graphics/icons/Energy/Steam-engines/Steam-Engine-" .. tier .. ".png"
     entity.icon_size = 256
     entity.flags = {"placeable-neutral", "player-creation"}
     entity.minable = {

@@ -280,6 +280,13 @@ Formation Furnace R1
    ├── Reinforced Iron Plate
    └── Reinforced Copper Plate
 
+Electric Formation Furnace R2
+   ├── Electric Formation Furnace R1
+   ├── Advanced Machine Casing
+   ├── Advanced Electronic Component
+   ├── Advanced Fuse
+   └── Clean Steel
+
 Electric Formation Furnace R1
    ├── Reinforced Coal Plate
    ├── Reinforced Iron Plate
@@ -345,6 +352,10 @@ Centrifuge R2
    ├── Elite Machine Casing
    └── Elite Fuse
 ```
+
+Electric Formation Furnace R2 uses 1 Electric Formation Furnace R1, 1 Advanced Machine Casing,
+2 Advanced Electronic Components, 2 Advanced Fuses, and 5 Clean Steel; output 1 in 8 seconds.
+Advanced Formation Furnace 2 research unlocks this recipe.
 
 ### Furnaces and Mining
 
