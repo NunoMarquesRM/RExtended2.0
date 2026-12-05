@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.5.10
+Date: 05.12.2026
+  Changes:
+    - Reduced Mining Drill R3 mining speed from 15 to 10.
+  Bugfixes:
+    - Fixed Mining Drill R3 animation jumping when repeatedly stopping and starting on full belts.
+    - Removed stray drill-head pixels from Mining Drill R3 east, south, and west base sprites.
+    - Fixed copper underground pipe sprite overlap with machine fluid connectors.
+---------------------------------------------------------------------------------------------------
 Version: 2.5.9
 Date: 04.12.2026
   Features:
