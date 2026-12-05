@@ -1,8 +1,13 @@
+local refinery_r1_fire_offset = {}
+for frame = 0, 59 do
+    refinery_r1_fire_offset[#refinery_r1_fire_offset + 1] = (frame + 20) % 60 + 1
+end
+
 data:extend({
     create_machinery_item("refinery-r1", "__RExtended__/graphics/icons/Machinery/Bulk/refinery-r1.png",
         256, "machinery-mix", "c-f", 50),
     create_machinery_item("refinery-r2", "__RExtended__/graphics/icons/Machinery/Bulk/refinery-r2.png",
-        32, "machinery-mix", "c-g", 50),
+        256, "machinery-mix", "c-g", 50),
     
     create_machinery_recipe("refinery-r1", 5, false,
         {
@@ -86,11 +91,12 @@ data:extend({
                     south_position = {-1.306529, -3.234534},
                     west_position = {0.031250, -4.059307},
                     animation = {
-                        filename = "__RExtended__/graphics/entity/Machinery/Refinery/Refinery-R1-Fire-Offset.png",
+                        filename = "__RExtended__/graphics/entity/Machinery/Refinery/Refinery-r1-fire.png",
                         line_length = 10,
                         width = 80,
                         height = 162,
                         frame_count = 60,
+                        frame_sequence = refinery_r1_fire_offset,
                         animation_speed = 0.75,
                         scale = 0.375,
                         shift = util.by_pixel(0, -14.25)
@@ -161,16 +167,60 @@ data:extend({
 })
 
 local RefineryR2 = table.deepcopy(data.raw['assembling-machine']['refinery-r1'])
--- Keep R2's original sprite resolution when inheriting R1's HD graphics settings.
-for _, direction in ipairs({"north", "east", "south", "west"}) do
+-- Static refinery bodies; burner flames animate separately while crafting.
+for direction, name in pairs({north = "North", east = "East", south = "South", west = "West"}) do
     local animation = RefineryR2.graphics_set.animation[direction]
-    animation.width = 448
-    animation.height = 448
-    animation.scale = 0.5
+    animation.filename = "__RExtended__/graphics/entity/Machinery/Refinery/Refinery-R2-"
+        .. name .. "-Idle.png"
+    animation.width = 640
+    animation.height = 640
+    animation.scale = 0.35
+    animation.frame_count = 1
+    animation.line_length = 1
+    animation.animation_speed = 1
+end
+-- Mouth coordinates are measured in the 640px idle sprites; follow their scale and shift.
+local function refinery_r2_mouth_position(direction, x, y)
+    local animation = RefineryR2.graphics_set.animation[direction]
+    local shift = animation.shift or {0, 0}
+    return {
+        shift[1] + (x - 320) * animation.scale / 32,
+        shift[2] + (y - 320) * animation.scale / 32
+    }
+end
+
+RefineryR2.graphics_set.working_visualisations = {}
+local mouths = {
+    {south = {109, 58}, north = {121, 39}, east = {265, 219}, west = {255, 210}},
+    {south = {341, 57}, north = {334, 39}, east = {267, 48}, west = {252, 60}}
+}
+for index, positions in ipairs(mouths) do
+    local sequence = {}
+    for frame = 0, 59 do
+        sequence[#sequence + 1] = (frame + (index - 1) * 20) % 60 + 1
+    end
+    local visual = {
+        animation = {
+            filename = "__RExtended__/graphics/entity/Machinery/Refinery/Refinery-R2-Fire-Animated.png",
+            width = 80,
+            height = 162,
+            frame_count = 60,
+            frame_sequence = sequence,
+            line_length = 10,
+            animation_speed = 0.5,
+            scale = 0.375,
+            shift = util.by_pixel(0, -26.25)
+        },
+        light = {intensity = 0.2, size = 2.5, color = {r = 0.25, g = 0.65, b = 1.0}}
+    }
+    for direction, point in pairs(positions) do
+        visual[direction .. "_position"] = refinery_r2_mouth_position(direction, point[1], point[2])
+    end
+    table.insert(RefineryR2.graphics_set.working_visualisations, visual)
 end
 RefineryR2.name = "refinery-r2"
 RefineryR2.icon = "__RExtended__/graphics/icons/Machinery/Bulk/refinery-r2.png"
-RefineryR2.icon_size = 32
+RefineryR2.icon_size = 256
 RefineryR2.minable.result = "refinery-r2"
 RefineryR2.energy_usage = "5MW"
 RefineryR2.next_upgrade = nil
@@ -181,54 +231,23 @@ RefineryR2.module_specification = {
     module_info_icon_shift = {0, 0.2},
     module_info_multi_row_initial_height_modifier = -0.3
 }
-RefineryR2.graphics_set.animation.south.filename = "__RExtended__/graphics/entity/Machinery/Refinery/Refinery-r2-s.png"
-RefineryR2.graphics_set.animation.west.filename  = "__RExtended__/graphics/entity/Machinery/Refinery/Refinery-r2-w.png"
-RefineryR2.graphics_set.animation.north.filename = "__RExtended__/graphics/entity/Machinery/Refinery/Refinery-r2-n.png"
-RefineryR2.graphics_set.animation.east.filename  = "__RExtended__/graphics/entity/Machinery/Refinery/Refinery-r2-e.png"
-RefineryR2.working_visualisations = {
-    {
-        north_position = {1.25, -3.3},
-        east_position = {-0.125, -2.25},
-        south_position = {1.25, -3.125},
-        west_position = {0, -2.125},
-        animation = {
-            filename = "__RExtended__/graphics/entity/Machinery/Refinery/Refinery-r2-fire.png",
-            line_length = 10,
-            width = 40,
-            height = 81,
-            frame_count = 60,
-            animation_speed = 0.75,
-            scale = 0.75,
-            shift = util.by_pixel(0, -14.25),
-        },
-        light = {intensity = 0.4, size = 6, color = {r = 1.0, g = 1.0, b = 1.0}}
-    },
-    {
-        north_position = {-1.25, -3.3},
-        east_position = {-0.125, -4},
-        south_position = {-1.25, -3.125},
-        west_position = {0, -3.875},
-        animation = {
-            filename = "__RExtended__/graphics/entity/Machinery/Refinery/Refinery-r2-fire.png",
-            line_length = 10,
-            width = 40,
-            height = 81,
-            frame_count = 60,
-            animation_speed = 0.75,
-            scale = 0.75,
-            shift = util.by_pixel(0, -14.25),
-        },
-        light = {intensity = 0.4, size = 6, color = {r = 1.0, g = 1.0, b = 1.0}}
-    }
-}
-
--- Keep R2's original flare offsets instead of inheriting the redesigned stack positions.
-for index, visual in ipairs(RefineryR2.graphics_set.working_visualisations) do
-    visual.animation = table.deepcopy(RefineryR2.working_visualisations[index].animation)
-    for _, direction in ipairs({"north_position", "east_position", "south_position", "west_position"}) do
-        visual[direction] = table.deepcopy(RefineryR2.working_visualisations[index][direction])
-    end
-end
-
 data:extend({RefineryR2})
+
+-- Keep connected pipes in front of R1's side views, including while idle.
+-- Apply after R2 is copied so its approved rendering stays unchanged.
+local refinery_r1_graphics = data.raw["assembling-machine"]["refinery-r1"].graphics_set
+for _, direction in ipairs({"east", "west"}) do
+    local body = refinery_r1_graphics.animation[direction]
+    refinery_r1_graphics.animation[direction] = util.empty_sprite()
+    local visual = {
+        always_draw = true,
+        render_layer = "object-under",
+        north_animation = util.empty_sprite(),
+        east_animation = util.empty_sprite(),
+        south_animation = util.empty_sprite(),
+        west_animation = util.empty_sprite()
+    }
+    visual[direction .. "_animation"] = body
+    table.insert(refinery_r1_graphics.working_visualisations, visual)
+end
 

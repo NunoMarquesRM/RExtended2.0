@@ -100,7 +100,7 @@ data:extend({
         {create_unlock_recipe("assembler-r1")}
     ),
     -- Machinery R3
-    create_tech("machinery-r3", "Assemblers/machinery-r3", 128, "c-j-d",
+    create_tech("machinery-r3", "Assemblers/Craft-Machine-R2", 256, "c-j-d",
         {
             "automation-3", "machinery-r2",
             "advanced-intermediate-products-r3", "utility-science-pack"
@@ -449,7 +449,7 @@ data:extend({
         return tech
     end)(),
     -- Advanced Chemical Machine R2
-    create_tech("adv-chemical-machine-r2", "Machinery/r-07-1", 128, "a-f-f",
+    create_tech("adv-chemical-machine-r2", "Machinery/Chemical-Machine-R2", 256, "a-f-f",
         {
             "adv-chemical-machine-r1", "advanced-intermediate-products-r2",
             "production-science-pack", "utility-science-pack"
@@ -468,7 +468,7 @@ data:extend({
         {create_unlock_recipe("chemical-machine-r2")}
     ),
     -- Advanced Clean Products R2
-    create_tech("adv-clean-products-r2", "Machinery/Clean-Products-R2", 128, "a-f-g",
+    create_tech("adv-clean-products-r2", "Machinery/Clean-Products-R2", 256, "a-f-g",
         {"advanced-intermediate-products-r2", "production-science-pack", "utility-science-pack"},
         {
             count = 500,
@@ -487,7 +487,7 @@ data:extend({
         }
     ),
     -- Advanced Ore Processing R2
-    create_tech("adv-ore-processing-r2", "Machinery/Advanced-Ore-Processing-R2", 128, "a-f-h",
+    create_tech("adv-ore-processing-r2", "Machinery/Advanced-Ore-Processing-R2", 256, "a-f-h",
         {"adv-ore-processing-r1", "advanced-intermediate-products-r2", "utility-science-pack"},
         {
             count = 500,
@@ -506,7 +506,7 @@ data:extend({
         }
     ),
     -- Advanced Water Condenser
-    create_tech("adv-water-r2", "Machinery/r-04-1", 128, "a-f-h",
+    create_tech("adv-water-r2", "Machinery/Water-Condenser-R2", 256, "a-f-h",
         {
             "water-product-r1", "advanced-intermediate-products-r2",
             "production-science-pack", "utility-science-pack"
@@ -525,7 +525,7 @@ data:extend({
         {create_unlock_recipe("water-condenser-electric-r2")}
     ),
     -- Advanced Half Assembler
-    create_tech("adv-machinery-r2", "Assemblers/machinery-r1-1", 128, "a-f-i",
+    create_tech("adv-machinery-r2", "Assemblers/Compact-Craft-Machine-R2", 256, "a-f-i",
         {
             "machinery-r2", "advanced-intermediate-products-r2",
             "production-science-pack", "utility-science-pack"
@@ -544,7 +544,7 @@ data:extend({
         {create_unlock_recipe("half-assembler-r2")}
     ),
     -- Advanced Centrifuge
-    create_tech("centrifuge-tech-r2", "Machinery/n-48", 128, "a-k-a",
+    create_tech("centrifuge-tech-r2", "Machinery/Advanced-Centrifuge-R2", 256, "a-k-a",
         {
             "nuclear-power", "kovarex-enrichment-process", "advanced-intermediate-products-r3",
             "military-science-pack", "space-science-pack"
@@ -565,7 +565,7 @@ data:extend({
         {create_unlock_recipe("centrifuge-r2")}
     ),
     -- Refinery R2
-    create_tech("refinery-machine-r2", "Machinery/r-03-1", 128, "a-f-j",
+    create_tech("refinery-machine-r2", "Machinery/Refinery-R2", 256, "a-f-j",
         {"refinery-machine-r1", "advanced-intermediate-products-r2", "production-science-pack", "utility-science-pack"},
         {
             count = 500,
@@ -674,7 +674,7 @@ data:extend({
         {create_unlock_recipe("mining-drill-r2")}
     ),
     -- Electric Mining Drill R3
-    create_tech("electric-mining-r3", "Machinery/r-09", 128, "c-i-b",
+    create_tech("electric-mining-r3", "Machinery/Elite-Electric-Mining-Drill-R3", 256, "c-i-b",
         {"electric-mining-r2", "advanced-intermediate-products-r3", "military-science-pack"},
         {
             count = 600,
@@ -708,27 +708,22 @@ data:extend({
             create_unlock_recipe("steel-plate-r1-v1")
         }
     ),
-    -- Electric Furnace R2 (use the vanilla icon)
-    (function()
-        local tech = create_tech("electric-furnace-r2", "Machinery/r-01", 256, "c-j-b",
-            {"advanced-material-processing", "electric-furnace-r1", "chemical-science-pack"},
-            {
-                count = 100,
-                ingredients = {
-                    {science_packs.red, 1},
-                    {science_packs.green, 1},
-                    {science_packs.blue, 1}
-                },
-                time = 20
+    -- Electric Furnace R2
+    create_tech("electric-furnace-r2", "Machinery/Electric-Steel-Furnace-R2", 256, "c-j-b",
+        {"advanced-material-processing", "electric-furnace-r1", "chemical-science-pack"},
+        {
+            count = 100,
+            ingredients = {
+                {science_packs.red, 1},
+                {science_packs.green, 1},
+                {science_packs.blue, 1}
             },
-            {create_unlock_recipe("electric-steel-furnace")}
-        )
-        tech.icon = "__base__/graphics/technology/advanced-material-processing.png"
-        tech.icon_mipmaps = 4
-        return tech
-    end)(),
+            time = 20
+        },
+        {create_unlock_recipe("electric-steel-furnace")}
+    ),
     -- Advanced Formation Furnace
-    create_tech("adv-formation-furnace-r1", "Machinery/Advanced-Formation-Furnace-R1", 128, "a-f-e",
+    create_tech("adv-formation-furnace-r1", "Machinery/Advanced-Formation-Furnace-R1", 256, "a-f-e",
         {"electric-furnace-r1", "refined-coal-r1", "chemical-science-pack"},
         {
             count = 200,
@@ -743,5 +738,24 @@ data:extend({
             create_unlock_recipe("formation-furnace-electric-r1"),
             create_unlock_recipe("clean-steel-r1-v2")
         }
+    ),
+    -- Advanced Formation Furnace 2
+    create_tech("adv-formation-furnace-r2", "Machinery/Advanced-Formation-Furnace-R2", 256, "a-f-f",
+        {
+            "adv-formation-furnace-r1", "advanced-intermediate-products-r2",
+            "production-science-pack", "utility-science-pack"
+        },
+        {
+            count = 500,
+            ingredients = {
+                {science_packs.red, 1},
+                {science_packs.green, 1},
+                {science_packs.blue, 1},
+                {science_packs.purple, 1},
+                {science_packs.yellow, 1}
+            },
+            time = 30
+        },
+        {create_unlock_recipe("formation-furnace-electric-r2")}
     )
 })
