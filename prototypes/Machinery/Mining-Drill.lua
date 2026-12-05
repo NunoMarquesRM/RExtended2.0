@@ -299,7 +299,7 @@ data:extend({
         resistances = {{type = "fire",percent = 80}},
         collision_box = {{-2.2, -2.2}, {2.2, 2.2}},
         selection_box = {{-2.5, -2.5}, {2.5, 2.5}},
-        mining_speed = 10,
+        mining_speed = 15,
         fast_replaceable_group = "mining-drill",
         input_fluid_box = {
             production_type = "input-output",
