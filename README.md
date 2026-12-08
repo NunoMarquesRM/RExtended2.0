@@ -15,6 +15,7 @@ Detailed guides: [Technology Tree](docs/technology-tree.md),
 - Custom processing machines, with tiers available for selected machines. Machine stats and tiers vary by prototype.
 - Additional power generation, energy storage, and power distribution equipment.
 - Elite Nuclear Power with Amazonium-tier reactors, heat pipes, heat exchangers, and turbines.
+- Amazonium Reactor Fuel upgrades vanilla uranium fuel cells into 16 GJ capsules.
 - Configurable build, interaction, and resource reach bonuses through Mod settings.
 - An in-game calculator with calculation history, accessible from its shortcut.
 - Quality mod support for quality modules in supported machines.
@@ -41,6 +42,8 @@ Detailed guides: [Technology Tree](docs/technology-tree.md),
   bonuses. Elite Heat Pipes transfer up to 5 GW. One Elite Heat Exchanger uses 150 MW of heat to
   produce 500 °C steam for three 50 MW Elite Steam Turbines at full load.
 - **Solar panels R2–R5**: 600 kW, 6 MW, 36 MW, and 150 MW production, respectively.
+- **Amazonium Fuel Capsule**: doubles the energy per fuel item from 8 to 16 GJ in vanilla
+  and Elite reactors. See the [fuel production chain](docs/prototype-chains.md#amazonium-reactor-fuel).
 - **Solar panel equipment R2**: 100 kW for armor equipment grids.
 - **Accumulators R2 and R3**: 30 MJ and 50 MJ capacity, respectively.
 

@@ -84,6 +84,16 @@ Production, and Utility science pack per unit.
 Unlocks the Elite Nuclear Reactor, Elite Heat Pipe, Elite Heat Exchanger, and Elite Steam Turbine.
 See the [Elite Nuclear Power recipes](prototype-chains.md#elite-nuclear-power).
 
+### Amazonium Reactor Fuel
+
+Requires Nuclear Power, Advanced Intermediate Products 3, Utility Science Pack, and the
+Enriched Coal research that unlocks the Enrichment Chamber (`diesel-energy-r1`).
+Research takes 1,000 units at 30 seconds each, using one Automation, Logistic, Chemical,
+Production, and Utility science pack per unit.
+
+Unlocks both fuel suspensions, the empty and filled capsules, and both Fuel-Grade Granules
+recipes. See the [Amazonium Reactor Fuel chain](prototype-chains.md#amazonium-reactor-fuel).
+
 ## Materials, Processing, and Machinery
 
 ```text

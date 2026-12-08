@@ -912,3 +912,154 @@ data:extend({
         }
     }
 })
+
+-- Amazonium Fuel Capsule Chain
+data:extend({
+    -- Fluids
+    { -- Uranium Fuel Suspension
+        type = "fluid",
+        name = "uranium-fuel-suspension",
+        icon = "__RExtended__/graphics/icons/CR_Fluids/Uranium-Fuel-Suspension.png",
+        icon_size = 256,
+        subgroup = "nuclear-products",
+        order = "j-a",
+        default_temperature = 25,
+        base_color = {0.23, 0.30, 0.07},
+        flow_color = {0.61, 0.70, 0.21}
+    },
+    { -- Amazonium Fuel Suspension
+        type = "fluid",
+        name = "amazonium-fuel-suspension",
+        icon = "__RExtended__/graphics/icons/CR_Fluids/Amazonium-Fuel-Suspension.png",
+        icon_size = 256,
+        subgroup = "nuclear-products",
+        order = "j-b",
+        default_temperature = 25,
+        base_color = {0.04, 0.37, 0.19},
+        flow_color = {0.26, 0.88, 0.53}
+    },
+    -- Items
+    { -- Fuel Grade Granules
+        type = "item",
+        name = "fuel-grade-granules",
+        icon = "__RExtended__/graphics/icons/Energy/Nuclear-Power/Fuel-Grade-Granules.png",
+        icon_size = 256,
+        subgroup = "nuclear-products",
+        order = "j-c",
+        stack_size = 100
+    },
+    { -- Empty Fuel Capsule
+        type = "item",
+        name = "empty-fuel-capsule",
+        icon = "__RExtended__/graphics/icons/Energy/Nuclear-Power/Empty-Fuel-Capsule.png",
+        icon_size = 256,
+        subgroup = "nuclear-products",
+        order = "j-d",
+        stack_size = 50
+    },
+    { -- Amazonium Fuel Capsule
+        type = "item",
+        name = "amazonium-fuel-capsule",
+        icon = "__RExtended__/graphics/icons/Energy/Nuclear-Power/Amazonium-Fuel-Capsule.png",
+        icon_size = 256,
+        subgroup = "nuclear-products",
+        order = "j-e",
+        stack_size = 50,
+        weight = 100 * kg,
+        inventory_move_sound = item_sounds.nuclear_inventory_move,
+        pick_sound = item_sounds.nuclear_inventory_pickup,
+        drop_sound = item_sounds.nuclear_inventory_move,
+        fuel_categories = {"nuclear"},
+        fuel_value = "16GJ",
+        burnt_result = "depleted-uranium-fuel-cell"
+    },
+    -- Recipes
+    { -- Uranium Fuel Suspension
+        type = "recipe",
+        name = "uranium-fuel-suspension",
+        categories = {"chemistry"},
+        enabled = false,
+        allow_productivity = false,
+        energy_required = 4,
+        ingredients = {
+            {type = "item", name = "uranium-fuel-cell", amount = 1}
+        },
+        results = {
+            {type = "fluid", name = "uranium-fuel-suspension", amount = 10}
+        }
+    },
+    { -- Amazonium Fuel Suspension
+        type = "recipe",
+        name = "amazonium-fuel-suspension",
+        categories = {"red-enrichment-chamber"},
+        enabled = false,
+        allow_productivity = false,
+        energy_required = 6,
+        ingredients = {
+            {type = "fluid", name = "uranium-fuel-suspension", amount = 10},
+            {type = "item", name = "fuel-grade-granules", amount = 2}
+        },
+        results = {
+            {type = "fluid", name = "amazonium-fuel-suspension", amount = 10}
+        }
+    },
+    { -- Amazonium Fuel Capsule
+        type = "recipe",
+        name = "amazonium-fuel-capsule",
+        categories = {"crafting-with-fluid"},
+        enabled = false,
+        allow_productivity = false,
+        energy_required = 3,
+        ingredients = {
+            {type = "fluid", name = "amazonium-fuel-suspension", amount = 10},
+            {type = "item", name = "empty-fuel-capsule", amount = 1}
+        },
+        results = {
+            {type = "item", name = "amazonium-fuel-capsule", amount = 1}
+        }
+    },
+    { -- Empty Fuel Capsule
+        type = "recipe",
+        name = "empty-fuel-capsule",
+        categories = {"crafting"},
+        enabled = false,
+        allow_productivity = false,
+        energy_required = 2,
+        ingredients = {
+            {type = "item", name = "steel-plate", amount = 1}
+        },
+        results = {
+            {type = "item", name = "empty-fuel-capsule", amount = 1}
+        }
+    },
+    { -- Fuel Grade Granules
+        type = "recipe",
+        name = "fuel-grade-granules",
+        categories = {"red-furnace"},
+        enabled = false,
+        allow_productivity = false,
+        energy_required = 6,
+        ingredients = {
+            {type = "item", name = "amazonium-crystal-r1", amount = 2}
+        },
+        results = {
+            {type = "item", name = "fuel-grade-granules", amount = 2}
+        }
+    },
+    { -- Fuel Grade Granules with Plate
+        type = "recipe",
+        name = "fuel-grade-granules-with-plate",
+        categories = {"red-furnace"},
+        enabled = false,
+        allow_productivity = false,
+        energy_required = 6,
+        main_product = "fuel-grade-granules",
+        ingredients = {
+            {type = "item", name = "amazonium-crystal-r1", amount = 3}
+        },
+        results = {
+            {type = "item", name = "fuel-grade-granules", amount = 2},
+            {type = "item", name = "amazonium-plate-r1", amount = 1}
+        }
+    },
+})

@@ -110,6 +110,30 @@ Each exchanger produces about 1,546 steam/s at 500 °C, enough for three turbine
 
 Recipe source: `prototypes/Energy/Nuclear-Power.lua`.
 
+### Amazonium Reactor Fuel
+
+Amazonium Reactor Fuel research unlocks these six recipes. Times are base crafting times.
+
+1. **Extract (Chemical Machine, 4 s):** 1 Uranium Fuel Cell → 10 Uranium Fuel Suspension.
+2. **Enrich (Enrichment Chamber, 6 s):** 10 Uranium Fuel Suspension and 2 Fuel-Grade
+   Granules → 10 Amazonium Fuel Suspension.
+3. **Fill (fluid-capable Craft Machine, 3 s):** 10 Amazonium Fuel Suspension and
+   1 Empty Fuel Capsule → 1 Amazonium Fuel Capsule.
+4. **Make the shell (crafting, 2 s):** 1 Steel Plate → 1 Empty Fuel Capsule.
+5. **Make granules (Formation Furnace, 6 s):** 2 Amazonium Crystals → 2 Fuel-Grade Granules.
+6. **Make granules with a plate (Formation Furnace, 6 s):** 3 Amazonium Crystals →
+   2 Fuel-Grade Granules and 1 Amazonium Plate.
+
+The direct route keeps fuel production independent of plate storage. The split route makes
+both outputs in one batch at the same crystal cost as crafting them separately. The standard
+plate recipe remains available. All six fuel-chain recipes disable productivity.
+
+The capsule provides 16 GJ and returns one depleted uranium fuel cell. At normal quality,
+it lasts 400 seconds in a 40 MW vanilla reactor or about 53 seconds in a 300 MW Elite Reactor
+while continuously burning. The longer burn does not raise reactor output.
+
+Recipe source: `prototypes/Energy/Nuclear-Power.lua`.
+
 ### Power Pole Chain
 
 ```text

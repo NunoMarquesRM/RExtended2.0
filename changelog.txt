@@ -1,6 +1,6 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.5.10
-Date: 08.12.2026
+Date: 09.12.2026
   Features:
     - Added Advanced Night Vision with brighter night visibility and 40 kW power consumption.
       Unlocked alongside the Elite Exoskeleton through Advanced Personal Equipment research.
@@ -10,6 +10,9 @@ Date: 08.12.2026
       - Elite Heat Exchanger with 150 MW heat consumption and 500 C steam output.
       - Elite Steam Turbine generates up to 50 MW from steam at 500 C.
         One Elite Heat Exchanger supplies three turbines at full load.
+    - Added Amazonium Reactor Fuel research and a six-recipe fuel production chain.
+      - Amazonium Fuel Capsules provide 16 GJ and leave one depleted uranium fuel cell.
+      - Fuel-Grade Granules can be made alone or alongside an Amazonium Plate.
   Bugfixes:
     - Fixed Water Condenser R2 animation jumping when production pauses and resumes.
     - Reduced animation jumps on production pauses for the Water Condenser R1,

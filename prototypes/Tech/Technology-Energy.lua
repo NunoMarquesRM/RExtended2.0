@@ -176,7 +176,7 @@ data:extend({
         {create_unlock_recipe("accumulator-r3")}
     ),
     -- Elite Nuclear Power
-    create_tech("nuclear-power-r2", "Energy/Nuclear-Power/Elite-Nuclear-Power", 256, "e-p-b-c",
+    create_tech("nuclear-power-r2", "Energy/Elite-Nuclear-Power", 256, "e-p-b-c",
         {"nuclear-power", "advanced-intermediate-products-r3", "utility-science-pack"},
         {
             count = 1500,
@@ -196,4 +196,40 @@ data:extend({
             create_unlock_recipe("steam-turbine-r2")
         }
     )
+})
+
+-- Amazonium Reactor Fuel
+data:extend({
+    {
+        type = "technology",
+        name = "amazonium-reactor-fuel",
+        icon = "__RExtended__/graphics/Tech/Tree/Energy/Amazonium-Reactor-Fuel.png",
+        icon_size = 256,
+        order = "e-p-b-d",
+        prerequisites = {
+            "nuclear-power",
+            "advanced-intermediate-products-r3",
+            "diesel-energy-r1",
+            "utility-science-pack"
+        },
+        unit = {
+            count = 1000,
+            ingredients = {
+                {science_packs.red, 1},
+                {science_packs.green, 1},
+                {science_packs.blue, 1},
+                {science_packs.purple, 1},
+                {science_packs.yellow, 1}
+            },
+            time = 30
+        },
+        effects = {
+            create_unlock_recipe("uranium-fuel-suspension"),
+            create_unlock_recipe("amazonium-fuel-suspension"),
+            create_unlock_recipe("amazonium-fuel-capsule"),
+            create_unlock_recipe("empty-fuel-capsule"),
+            create_unlock_recipe("fuel-grade-granules"),
+            create_unlock_recipe("fuel-grade-granules-with-plate")
+        }
+    }
 })
