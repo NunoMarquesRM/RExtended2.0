@@ -92,6 +92,24 @@ Steam Engine R2
    └── Copper Plate
 ```
 
+### Elite Nuclear Power
+
+Elite Nuclear Power research unlocks all four upgrades:
+
+- **Elite Nuclear Reactor** (30 s): 1 vanilla Nuclear Reactor, 10 Elite Machine Casings,
+  20 Elite Electronic Components, and 10 Elite Fuses.
+- **Elite Heat Pipe** (4 s, yields 2): 2 vanilla Heat Pipes, 2 Amazonium Plates,
+  and 2 Reinforced Copper Plates.
+- **Elite Heat Exchanger** (20 s): 1 vanilla Heat Exchanger, 2 Elite Machine Casings,
+  4 Elite Electronic Components, 2 Elite Fuses, and 5 Reinforced Coal Plates.
+- **Elite Steam Turbine** (10 s): 1 vanilla Steam Turbine, 1 Elite Machine Casing,
+  2 Elite Electronic Components, 1 Elite Fuse, and 5 Reinforced Copper Plates.
+
+One 300 MW reactor can supply two 150 MW exchangers before neighbour bonuses.
+Each exchanger produces about 1,546 steam/s at 500 °C, enough for three turbines at 50 MW each.
+
+Recipe source: `prototypes/Energy/Nuclear-Power.lua`.
+
 ### Power Pole Chain
 
 ```text
@@ -478,6 +496,12 @@ Elite Exoskeleton
    ├── Battery R1
    └── Elite Fuse
 ```
+
+### Advanced Night Vision
+
+One vanilla Night Vision, 2 Elite Electronic Components, 2 Amazonium Plates, and 1 Elite Fuse
+produce one Advanced Night Vision in 20 seconds. Advanced Personal Equipment research also unlocks
+the Elite Exoskeleton.
 
 ### Elite Laser Turret
 

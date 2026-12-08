@@ -92,23 +92,11 @@ data:extend({
         },
         graphics_set = {
             animation = {
-                layers = {
-                    {
-                        filename = "__RExtended__/graphics/entity/Machinery/Water-Condensers/Water-Condenser-R1-Idle.png",
-                        width = 384, height = 456, shift = {0, -0.5},
-                        frame_count = 1, line_length = 1, scale = 0.35
-                    }
-                }
-            },
-            working_visualisations = {
-                {
-                    always_draw = false,
-                    animation = {
-                        filename = "__RExtended__/graphics/entity/Machinery/Water-Condensers/Water-Condenser-R1-Working.png",
-                        width = 384, height = 456, shift = {0, -0.5}, scale = 0.35,
-                        frame_count = 60, line_length = 8, animation_speed = 0.5
-                    }
-                }
+                filename = "__RExtended__/graphics/entity/Machinery/Water-Condensers/Water-Condenser-R1-Working.png",
+                width = 384, height = 456,
+                frame_count = 60, line_length = 8,
+                animation_speed = 0.5,
+                shift = {0, -0.5}, scale = 0.35
             }
         }
     },
@@ -159,15 +147,14 @@ data:extend({
         },
         graphics_set = {
             animation = {
-                filename = "__RExtended__/graphics/entity/Machinery/Water-Condensers/Water-Condenser-R2-Idle.png",
-                width = 384, height = 456, shift = {0, -0.5}, scale = 0.3333333333,
-                frame_count = 1, line_length = 1, animation_speed = 1
-            },
-            working_visualisations = {
-                {
-                    always_draw = false,
-                    constant_speed = true,
-                    animation = {
+                -- Keep the moving parts visible when crafting pauses.
+                layers = {
+                    {
+                        filename = "__RExtended__/graphics/entity/Machinery/Water-Condensers/Water-Condenser-R2-Idle.png",
+                        width = 384, height = 456, shift = {0, -0.5}, scale = 0.3333333333,
+                        frame_count = 1, repeat_count = 48, animation_speed = 0.2666666667
+                    },
+                    {
                         filename = "__RExtended__/graphics/entity/Machinery/Water-Condensers/Water-Condenser-R2-Working.png",
                         width = 384, height = 456, shift = {0, -0.5}, scale = 0.3333333333,
                         frame_count = 48, line_length = 8, animation_speed = 0.2666666667

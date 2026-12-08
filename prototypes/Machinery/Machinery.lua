@@ -303,40 +303,16 @@ data:extend({
         energy_source = {type = "electric", usage_priority = "secondary-input", emissions_per_minute = { pollution = 15 }},
         graphics_set = {
             animation = {
-                north = {
-                    filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Idle.png",
-                    priority = "extra-high",
-                    width = 384, height = 384,
-                    frame_count = 1, line_length = 1,
-                    shift = {0, -0.25}, scale = 0.3125
-                },
-                east = {
-                    filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Idle.png",
-                    priority = "extra-high",
-                    width = 384, height = 384,
-                    frame_count = 1, line_length = 1,
-                    shift = {0, -0.25}, scale = 0.3125
-                },
-                south = {
-                    filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Idle.png",
-                    priority = "extra-high",
-                    width = 384, height = 384,
-                    frame_count = 1, line_length = 1,
-                    shift = {0, -0.25}, scale = 0.3125
-                },
-                west = {
-                    filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Idle.png",
-                    priority = "extra-high",
-                    width = 384, height = 384,
-                    frame_count = 1, line_length = 1,
-                    shift = {0, -0.25}, scale = 0.3125
-                },
-            },
-            working_visualisations = {
-                {
-                    always_draw = false,
-                    constant_speed = true,
-                    animation = {
+                layers = {
+                    {
+                        filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Idle.png",
+                        priority = "extra-high",
+                        width = 384, height = 384,
+                        frame_count = 1, repeat_count = 64,
+                        animation_speed = 0.4,
+                        shift = {0, -0.25}, scale = 0.3125
+                    },
+                    {
                         filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Working.png",
                         priority = "extra-high",
                         width = 384, height = 384,
@@ -344,21 +320,21 @@ data:extend({
                         animation_speed = 0.4,
                         shift = {0, -0.25}, scale = 0.3125
                     }
-                },
-                {
-                    always_draw = false,
-                    constant_speed = true,
-                    animation = {
-                        filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Working-Glow.png",
-                        priority = "extra-high",
-                        width = 384, height = 384,
-                        frame_count = 64, line_length = 8,
-                        animation_speed = 0.4,
-                        draw_as_glow = true,
-                        shift = {0, -0.25}, scale = 0.3125
-                    }
-                },
-            }
+                }
+            },
+            working_visualisations = {{
+                always_draw = false,
+                constant_speed = true,
+                animation = {
+                    filename = "__RExtended__/graphics/entity/Machinery/Centrifuge/Centrifuge-R2-Working-Glow.png",
+                    priority = "extra-high",
+                    width = 384, height = 384,
+                    frame_count = 64, line_length = 8,
+                    animation_speed = 0.4,
+                    shift = {0, -0.25}, scale = 0.3125,
+                    draw_as_glow = true
+                }
+            }}
         },
         open_sound = { filename = "__base__/sound/machine-open.ogg", volume = 0.85 },
         close_sound = { filename = "__base__/sound/machine-close.ogg", volume = 0.75 },

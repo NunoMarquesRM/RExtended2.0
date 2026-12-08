@@ -83,29 +83,35 @@ stone_r2.allowed_effects = add_quality_effect_if_available(
     {"consumption", "speed", "pollution"}
 )
 stone_r2.graphics_set = {
-    animation = { layers = {{
-        filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Stone-Furnace-R1.png",
-        priority = "extra-high",
-        width = 384,
-        height = 256,
-        frame_count = 1,
-        shift = {0.46875, 0 },
-        scale = 0.25
-    }}},
+    animation = {
+        layers = {
+            {
+                filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Stone-Furnace-R1.png",
+                priority = "extra-high",
+                width = 384, height = 256,
+                frame_count = 1, repeat_count = 24,
+                animation_speed = 0.25,
+                shift = {0.46875, 0}, scale = 0.25
+            },
+            {
+                filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Stone-Furnace-R1-Fans.png",
+                priority = "extra-high",
+                width = 384, height = 256,
+                frame_count = 24, line_length = 8,
+                animation_speed = 0.25,
+                shift = {0.46875, 0}, scale = 0.25
+            }
+        }
+    },
     working_visualisations = {{
-        north_position = {0, 0},
-        west_position = {0, 0},
-        south_position = {0, 0},
-        east_position = {0, 0},
+        always_draw = false,
         animation = {
-            filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Stone-Furnace-R1-Working.png",
-            width = 384,
-            height = 256,
-            frame_count = 24,
-            line_length = 8,
+            filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Stone-Furnace-R1-Heat.png",
+            priority = "extra-high",
+            width = 384, height = 256,
+            frame_count = 24, line_length = 8,
             animation_speed = 0.25,
-            scale = 0.25,
-            shift = {0.46875, 0}
+            shift = {0.46875, 0}, scale = 0.25
         }
     }}
 }
@@ -143,28 +149,35 @@ data:extend({stone_r2,
         },
         graphics_set = {
             animation = {
-                filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Steel-Furnace-R2-Idle.png",
-                priority = "extra-high",
-                width = 384,
-                height = 384,
-                frame_count = 1,
-                line_length = 1,
-                shift = {0.5, -0.375},
-                scale = 0.25
+                layers = {
+                    {
+                        filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Steel-Furnace-R2-Idle.png",
+                        priority = "extra-high",
+                        width = 384, height = 384,
+                        frame_count = 1, repeat_count = 48,
+                        animation_speed = 0.2666666667,
+                        shift = {0.5, -0.375}, scale = 0.25
+                    },
+                    {
+                        filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Steel-Furnace-R2-Fans.png",
+                        priority = "extra-high",
+                        width = 384, height = 384,
+                        frame_count = 48, line_length = 8,
+                        animation_speed = 0.2666666667,
+                        shift = {0.5, -0.375}, scale = 0.25
+                    }
+                }
             },
             working_visualisations = {{
                 always_draw = false,
                 constant_speed = true,
                 animation = {
-                    filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Steel-Furnace-R2-Working.png",
+                    filename = "__RExtended__/graphics/entity/Machinery/Furnaces/Electric-Steel-Furnace-R2-Heat.png",
                     priority = "extra-high",
-                    width = 384,
-                    height = 384,
-                    frame_count = 48,
-                    line_length = 8,
+                    width = 384, height = 384,
+                    frame_count = 48, line_length = 8,
                     animation_speed = 0.2666666667,
-                    shift = {0.5, -0.375},
-                    scale = 0.25
+                    shift = {0.5, -0.375}, scale = 0.25
                 }
             }}
         },
@@ -265,6 +278,7 @@ data:extend({stone_r2,
         energy_usage = "350kW",
         ingredient_count = 2,
         crafting_speed = 2,
+        next_upgrade = "formation-furnace-electric-r2",
         energy_source = {
             type = "electric",
             usage_priority = "secondary-input",

@@ -174,5 +174,26 @@ data:extend({
             time = 30
         },
         {create_unlock_recipe("accumulator-r3")}
+    ),
+    -- Elite Nuclear Power
+    create_tech("nuclear-power-r2", "Energy/Nuclear-Power/Elite-Nuclear-Power", 256, "e-p-b-c",
+        {"nuclear-power", "advanced-intermediate-products-r3", "utility-science-pack"},
+        {
+            count = 1500,
+            ingredients = {
+                {science_packs.red, 1},
+                {science_packs.green, 1},
+                {science_packs.blue, 1},
+                {science_packs.purple, 1},
+                {science_packs.yellow, 1}
+            },
+            time = 60
+        },
+        {
+            create_unlock_recipe("nuclear-reactor-r2"),
+            create_unlock_recipe("heat-pipe-r2"),
+            create_unlock_recipe("heat-exchanger-r2"),
+            create_unlock_recipe("steam-turbine-r2")
+        }
     )
 })

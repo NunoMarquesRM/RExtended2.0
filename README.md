@@ -14,6 +14,7 @@ Detailed guides: [Technology Tree](docs/technology-tree.md),
 - New material processing chains for cleaning and refining resources, making reinforced components, and producing specialty fluids.
 - Custom processing machines, with tiers available for selected machines. Machine stats and tiers vary by prototype.
 - Additional power generation, energy storage, and power distribution equipment.
+- Elite Nuclear Power with Amazonium-tier reactors, heat pipes, heat exchangers, and turbines.
 - Configurable build, interaction, and resource reach bonuses through Mod settings.
 - An in-game calculator with calculation history, accessible from its shortcut.
 - Quality mod support for quality modules in supported machines.
@@ -36,6 +37,9 @@ Detailed guides: [Technology Tree](docs/technology-tree.md),
 
 - **Steam boilers R2 and R3**: The prototypes specify 15 MW and 60 MW of heating capacity, respectively.
 - **Steam engines R2 and R3**: Upgraded steam engines for the mod's steam-power production chain.
+- **Elite Nuclear Power**: The Elite Nuclear Reactor outputs 300 MW of heat before neighbour
+  bonuses. Elite Heat Pipes transfer up to 5 GW. One Elite Heat Exchanger uses 150 MW of heat to
+  produce 500 °C steam for three 50 MW Elite Steam Turbines at full load.
 - **Solar panels R2–R5**: 600 kW, 6 MW, 36 MW, and 150 MW production, respectively.
 - **Solar panel equipment R2**: 100 kW for armor equipment grids.
 - **Accumulators R2 and R3**: 30 MJ and 50 MJ capacity, respectively.
@@ -104,6 +108,9 @@ Azurium-based parts support the first material tier, Apatitium-based parts suppo
 
 ## Quality of Life
 
+ - **Advanced Night Vision** gives brighter night visibility, takes up a 2×2 armor grid,
+   and draws 40 kW. Advanced Personal Equipment research unlocks it alongside the Elite Exoskeleton.
+
  - **Elite Exoskeleton**:
  A late-game 2×4 equipment module that provides a 100% movement speed bonus.
  It frees armor-grid space compared with installing several vanilla exoskeletons, at the cost of drawing up to 1 MW while active.
@@ -159,7 +166,6 @@ So right now what i had found from v >= 2.0:
     - [NPUtils X Redux](https://mods.factorio.com/mod/NPUtilsX-redux)
     - [Simple Silicon -> Idea](https://mods.factorio.com/mod/SimpleSilicon)
     - [Extended Laser Turrets -> The idea for a mix of Ranger and Damager](https://mods.factorio.com/mod/Extended-Laser-Turrets)
-    - [Yuoki Industries -> Boiler entity](https://mods.factorio.com/mod/Yuoki)
 
   - *Red Railworld Extended*:
     - [ElectricTrain](https://mods.factorio.com/mod/ElectricTrainFix)
