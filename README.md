@@ -7,7 +7,7 @@
 
 Requires **Factorio 2.1**. Space Age and Quality are optional.
 
-Detailed guides: [Technology Tree](docs/technology-tree.md),
+Detailed guides are included in the `docs/` folder of the mod ZIP: [Technology Tree](docs/technology-tree.md),
 [Intermediate Product Ingredient Chains](docs/ingredient-chains.md), and
 [Other Prototype Ingredient Chains](docs/prototype-chains.md).
 
