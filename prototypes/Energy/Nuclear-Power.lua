@@ -971,7 +971,7 @@ data:extend({
         drop_sound = item_sounds.nuclear_inventory_move,
         fuel_categories = {"nuclear"},
         fuel_value = "16GJ",
-        burnt_result = "depleted-uranium-fuel-cell"
+        burnt_result = "empty-fuel-capsule"
     },
     -- Recipes
     { -- Uranium Fuel Suspension
@@ -1061,5 +1061,146 @@ data:extend({
             {type = "item", name = "fuel-grade-granules", amount = 2},
             {type = "item", name = "amazonium-plate-r1", amount = 1}
         }
+    }
+})
+
+-- Heat-cured fuel capsule route
+local curing_machine = "amazonium-capsule-curing-machine"
+local uncured_capsule = "uncured-amazonium-fuel-capsule"
+local curing_category = "amazonium-capsule-curing"
+local curing_icon = "__RExtended__/graphics/icons/Energy/Nuclear-Power/Capsule-Curing-Machine.png"
+local exchanger_heat_source = data.raw.boiler["heat-exchanger-r2"].energy_source
+local curing_heat_covers = table.deepcopy(exchanger_heat_source.pipe_covers)
+local curing_heated_covers = table.deepcopy(exchanger_heat_source.heat_pipe_covers)
+local curing_heated_coils = {
+    filename = "__RExtended__/graphics/entity/Energy/Nuclear-Power/Connections/Capsule-Curing-Machine-Heated-Coils.png",
+    width = 384,
+    height = 240,
+    scale = 0.25,
+    shift = util.by_pixel(0, -9),
+    draw_as_glow = true
+}
+
+-- Move the north heat fitting and its glow toward the casing.
+curing_heat_covers.north.shift = util.by_pixel(0, 6)
+curing_heated_covers.north.shift = util.by_pixel(0, 6)
+
+data:extend({
+    {type = "recipe-category", name = curing_category},
+    { -- Amazonium Capsule Curing Machine
+        type = "item",
+        name = curing_machine,
+        icon = curing_icon,
+        icon_size = 128,
+        subgroup = "power-nuclear",
+        order = "d-e",
+        place_result = curing_machine,
+        stack_size = 10
     },
+    { -- Amazonium Capsule Curing Machine
+        type = "recipe",
+        name = curing_machine,
+        enabled = false,
+        energy_required = 10,
+        ingredients = {
+            {type = "item", name = "heat-exchanger", amount = 1},
+            {type = "item", name = "machine-case-r3", amount = 1},
+            {type = "item", name = "fuse-r3", amount = 1},
+            {type = "item", name = "clean-steel-r1", amount = 2}
+        },
+        results = {{type = "item", name = curing_machine, amount = 1}}
+    },
+    { -- Amazonium Capsule Curing Machine
+        type = "assembling-machine",
+        name = curing_machine,
+        icon = curing_icon,
+        icon_size = 128,
+        flags = {"placeable-neutral", "placeable-player", "player-creation"},
+        minable = {mining_time = 0.5, result = curing_machine},
+        max_health = 400,
+        collision_box = {{-1.2, -1.2}, {1.2, 1.2}},
+        selection_box = {{-1.5, -1.5}, {1.5, 1.5}},
+        crafting_categories = {curing_category},
+        fixed_recipe = "heat-cured-amazonium-fuel-capsule",
+        crafting_speed = 1,
+        energy_usage = "2MW",
+        energy_source = {
+            type = "heat",
+            max_temperature = 1000,
+            specific_heat = "1MJ",
+            max_transfer = "20MW",
+            min_working_temperature = 500,
+            minimum_glow_temperature = 350,
+            connections = {{position = {0, 1}, direction = defines.direction.south}},
+            -- The heat fitting follows the connection instead of being part of the body.
+            pipe_covers = curing_heat_covers,
+            heat_pipe_covers = curing_heated_covers,
+            heat_picture = {
+                north = curing_heated_coils,
+                east = curing_heated_coils,
+                south = curing_heated_coils,
+                west = curing_heated_coils
+            }
+        },
+        graphics_set = {
+            animation = {
+                filename = "__RExtended__/graphics/entity/Energy/Nuclear-Power/Capsule-Curing-Machine.png",
+                width = 512,
+                height = 512,
+                scale = 0.25,
+                shift = util.by_pixel(0, -15)
+            },
+            working_visualisations = {{
+                always_draw = false,
+                constant_speed = true,
+                animation = {
+                    filename = "__RExtended__/graphics/entity/Energy/Nuclear-Power/Animation/Capsule-Curing-Machine-Working-Glow.png",
+                    width = 384,
+                    height = 240,
+                    frame_count = 24,
+                    line_length = 6,
+                    animation_speed = 0.18,
+                    scale = 0.25,
+                    -- The overlay is cropped 24 source pixels below the body sprite's center.
+                    shift = util.by_pixel(0, -9),
+                    draw_as_glow = true,
+                    blend_mode = "additive"
+                }
+            }}
+        }
+    },
+    { -- Uncured Amazonium Fuel Capsule
+        type = "item",
+        name = uncured_capsule,
+        icon = "__RExtended__/graphics/icons/Energy/Nuclear-Power/Uncured-Amazonium-Fuel-Capsule.png",
+        icon_size = 256,
+        subgroup = "nuclear-products",
+        order = "j-f",
+        stack_size = 50
+    },
+    { -- Heat Uncured Amazonium Fuel capsule
+        type = "recipe",
+        name = uncured_capsule,
+        categories = {"crafting-with-fluid"},
+        enabled = false,
+        allow_productivity = false,
+        energy_required = 3,
+        ingredients = {
+            {type = "fluid", name = "amazonium-fuel-suspension", amount = 7},
+            {type = "item", name = "empty-fuel-capsule", amount = 1}
+        },
+        results = {{type = "item", name = uncured_capsule, amount = 1}}
+    },
+    { -- Heat Cured Amazonium Fuel capsule
+        type = "recipe",
+        name = "heat-cured-amazonium-fuel-capsule",
+        icon = "__RExtended__/graphics/icons/Energy/Nuclear-Power/Heat-Cured-Amazonium-Fuel-Capsule.png",
+        icon_size = 256,
+        categories = {curing_category},
+        enabled = false,
+        allow_productivity = false,
+        energy_required = 10,
+        ingredients = {{type = "item", name = uncured_capsule, amount = 1}},
+        results = {{type = "item", name = "amazonium-fuel-capsule", amount = 1}}
+    }
 })

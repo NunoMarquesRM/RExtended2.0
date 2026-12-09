@@ -10,9 +10,11 @@ Date: 09.12.2026
       - Elite Heat Exchanger with 150 MW heat consumption and 500 C steam output.
       - Elite Steam Turbine generates up to 50 MW from steam at 500 C.
         One Elite Heat Exchanger supplies three turbines at full load.
-    - Added Amazonium Reactor Fuel research and a six-recipe fuel production chain.
-      - Amazonium Fuel Capsules provide 16 GJ and leave one depleted uranium fuel cell.
+    - Added Amazonium Reactor Fuel research and its fuel production chain.
+      - Amazonium Fuel Capsules provide 16 GJ and return one Empty Fuel Capsule.
       - Fuel-Grade Granules can be made alone or alongside an Amazonium Plate.
+      - Added a heat-cured route that uses 7 Amazonium Fuel Suspension per capsule instead of 10.
+      - The Capsule Curing Machine draws 2 MW from heat pipes and starts curing at 500 C.
   Bugfixes:
     - Fixed Water Condenser R2 animation jumping when production pauses and resumes.
     - Reduced animation jumps on production pauses for the Water Condenser R1,

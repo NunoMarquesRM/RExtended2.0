@@ -88,11 +88,12 @@ See the [Elite Nuclear Power recipes](prototype-chains.md#elite-nuclear-power).
 
 Requires Nuclear Power, Advanced Intermediate Products 3, Utility Science Pack, and the
 Enriched Coal research that unlocks the Enrichment Chamber (`diesel-energy-r1`).
-Research takes 1,000 units at 30 seconds each, using one Automation, Logistic, Chemical,
+Research takes 1,250 units at 45 seconds each, using one Automation, Logistic, Chemical,
 Production, and Utility science pack per unit.
 
-Unlocks both fuel suspensions, the empty and filled capsules, and both Fuel-Grade Granules
-recipes. See the [Amazonium Reactor Fuel chain](prototype-chains.md#amazonium-reactor-fuel).
+Unlocks both fuel suspensions, the empty and filled capsules, both Fuel-Grade Granules
+recipes, the Amazonium Capsule Curing Machine, and the recipes to fill and cure an uncured
+capsule. See the [Amazonium Reactor Fuel chain](prototype-chains.md#amazonium-reactor-fuel).
 
 ## Materials, Processing, and Machinery
 

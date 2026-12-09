@@ -16,6 +16,7 @@ Detailed guides: [Technology Tree](docs/technology-tree.md),
 - Additional power generation, energy storage, and power distribution equipment.
 - Elite Nuclear Power with Amazonium-tier reactors, heat pipes, heat exchangers, and turbines.
 - Amazonium Reactor Fuel upgrades vanilla uranium fuel cells into 16 GJ capsules.
+  An alternate heat-cured route uses less Amazonium Fuel Suspension.
 - Configurable build, interaction, and resource reach bonuses through Mod settings.
 - An in-game calculator with calculation history, accessible from its shortcut.
 - Quality mod support for quality modules in supported machines.

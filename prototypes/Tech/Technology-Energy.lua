@@ -213,7 +213,7 @@ data:extend({
             "utility-science-pack"
         },
         unit = {
-            count = 1000,
+            count = 1250,
             ingredients = {
                 {science_packs.red, 1},
                 {science_packs.green, 1},
@@ -221,12 +221,15 @@ data:extend({
                 {science_packs.purple, 1},
                 {science_packs.yellow, 1}
             },
-            time = 30
+            time = 45
         },
         effects = {
             create_unlock_recipe("uranium-fuel-suspension"),
             create_unlock_recipe("amazonium-fuel-suspension"),
             create_unlock_recipe("amazonium-fuel-capsule"),
+            create_unlock_recipe("uncured-amazonium-fuel-capsule"),
+            create_unlock_recipe("heat-cured-amazonium-fuel-capsule"),
+            create_unlock_recipe("amazonium-capsule-curing-machine"),
             create_unlock_recipe("empty-fuel-capsule"),
             create_unlock_recipe("fuel-grade-granules"),
             create_unlock_recipe("fuel-grade-granules-with-plate")

@@ -112,7 +112,8 @@ Recipe source: `prototypes/Energy/Nuclear-Power.lua`.
 
 ### Amazonium Reactor Fuel
 
-Amazonium Reactor Fuel research unlocks these six recipes. Times are base crafting times.
+Amazonium Reactor Fuel research unlocks the standard and heat-cured routes.
+Times are base crafting times.
 
 1. **Extract (Chemical Machine, 4 s):** 1 Uranium Fuel Cell → 10 Uranium Fuel Suspension.
 2. **Enrich (Enrichment Chamber, 6 s):** 10 Uranium Fuel Suspension and 2 Fuel-Grade
@@ -123,12 +124,20 @@ Amazonium Reactor Fuel research unlocks these six recipes. Times are base crafti
 5. **Make granules (Formation Furnace, 6 s):** 2 Amazonium Crystals → 2 Fuel-Grade Granules.
 6. **Make granules with a plate (Formation Furnace, 6 s):** 3 Amazonium Crystals →
    2 Fuel-Grade Granules and 1 Amazonium Plate.
+7. **Build the Amazonium Capsule Curing Machine (crafting, 10 s).** Combine
+   1 vanilla Heat Exchanger, 1 Elite Machine Casing, 1 Elite Fuse, and 2 Clean Steel.
+8. **Fill an uncured capsule (fluid-capable Craft Machine, 3 s).** Combine
+   7 Amazonium Fuel Suspension and 1 Empty Fuel Capsule to make 1 Uncured Amazonium Fuel Capsule.
+9. **Heat-cure the capsule (Amazonium Capsule Curing Machine, 10 s).** Convert
+   1 Uncured Amazonium Fuel Capsule into 1 Amazonium Fuel Capsule. The machine draws
+   2 MW from heat pipes while crafting and requires at least 500 °C.
 
 The direct route keeps fuel production independent of plate storage. The split route makes
 both outputs in one batch at the same crystal cost as crafting them separately. The standard
-plate recipe remains available. All six fuel-chain recipes disable productivity.
+plate recipe remains available. Fuel-processing recipes disable productivity.
+The standard filling recipe can supply the initial reactor fuel before heat is available.
 
-The capsule provides 16 GJ and returns one depleted uranium fuel cell. At normal quality,
+The capsule provides 16 GJ and returns one Empty Fuel Capsule. At normal quality,
 it lasts 400 seconds in a 40 MW vanilla reactor or about 53 seconds in a 300 MW Elite Reactor
 while continuously burning. The longer burn does not raise reactor output.
 
