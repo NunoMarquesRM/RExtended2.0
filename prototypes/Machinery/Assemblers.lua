@@ -190,29 +190,23 @@ data:extend({
         },
         graphics_set = {
             animation = {
-                filename = "__RExtended__/graphics/entity/Machinery/Assemblers/Half-Assembler-R2-Idle.png",
-                width = 384,
-                height = 384,
-                shift = {0, 0},
-                scale = 0.2,
-                frame_count = 1,
-                line_length = 1,
-                animation_speed = 1
-            },
-            working_visualisations = {{
-                always_draw = false,
-                constant_speed = true,
-                animation = {
-                    filename = "__RExtended__/graphics/entity/Machinery/Assemblers/Half-Assembler-R2-Working.png",
-                    width = 384,
-                    height = 384,
-                    frame_count = 48,
-                    line_length = 8,
-                    animation_speed = 0.3,
-                    shift = {0, 0},
-                    scale = 0.2
+                layers = {
+                    {
+                        filename = "__RExtended__/graphics/entity/Machinery/Assemblers/Half-Assembler-R2-Idle.png",
+                        width = 384, height = 384,
+                        frame_count = 1, repeat_count = 48,
+                        animation_speed = 0.3,
+                        shift = {0, 0}, scale = 0.2
+                    },
+                    {
+                        filename = "__RExtended__/graphics/entity/Machinery/Assemblers/Half-Assembler-R2-Working.png",
+                        width = 384, height = 384,
+                        frame_count = 48, line_length = 8,
+                        animation_speed = 0.3,
+                        shift = {0, 0}, scale = 0.2
+                    }
                 }
-            }}
+            }
         }
     },
     {--Assembler Machine R1
@@ -343,30 +337,25 @@ data:extend({
         effect_receiver = { uses_module_effects = true, uses_beacon_effects = true, uses_surface_effects = true },
         graphics_set = {
             animation = {
-                filename = "__RExtended__/graphics/entity/Machinery/Assemblers/Craft-Machine-R2-Idle.png",
-                priority = "high",
-                width = 384,
-                height = 384,
-                frame_count = 1,
-                line_length = 1,
-                shift = {0, 0},
-                scale = 0.3,
-            },
-            working_visualisations = {{
-                always_draw = false,
-                constant_speed = true,
-                animation = {
-                    filename = "__RExtended__/graphics/entity/Machinery/Assemblers/Craft-Machine-R2-Working.png",
-                    priority = "high",
-                    width = 384,
-                    height = 384,
-                    frame_count = 60,
-                    line_length = 8,
-                    animation_speed = 0.25,
-                    shift = {0, 0},
-                    scale = 0.3,
+                layers = {
+                    {
+                        filename = "__RExtended__/graphics/entity/Machinery/Assemblers/Craft-Machine-R2-Idle.png",
+                        priority = "high",
+                        width = 384, height = 384,
+                        frame_count = 1, repeat_count = 60,
+                        animation_speed = 0.25,
+                        shift = {0, 0}, scale = 0.3
+                    },
+                    {
+                        filename = "__RExtended__/graphics/entity/Machinery/Assemblers/Craft-Machine-R2-Working.png",
+                        priority = "high",
+                        width = 384, height = 384,
+                        frame_count = 60, line_length = 8,
+                        animation_speed = 0.25,
+                        shift = {0, 0}, scale = 0.3
+                    }
                 }
-            }}
+            }
         }
     }
 })

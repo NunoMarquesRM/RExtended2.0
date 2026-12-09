@@ -15,6 +15,7 @@ data:extend({
     create_item_subgroup("advanced-crystals", "CandR", "f"),     -- Advanced Crystals
     create_item_subgroup("machine-cases", "CandR", "g"),         -- Machine Casings
     create_item_subgroup("energy-products", "CandR", "i"),       -- Energy Products (Solar & Accumulators)
+    create_item_subgroup("nuclear-products", "CandR", "j"),      -- Nuclear Products
     create_item_subgroup("fluid-products", "CandR", "w"),        -- Fluid Products
     create_item_subgroup("oil-fluid-products", "CandR", "y"),    -- Oil Fluid Products
     create_item_subgroup("other-products", "CandR", "z")         -- Other Products

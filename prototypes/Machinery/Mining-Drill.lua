@@ -138,6 +138,24 @@ local function mining_drill_r3_working_animation(direction)
     return {layers = layers}
 end
 
+local function mining_drill_r3_main_animation(direction)
+    return direction == "South"
+        and mining_drill_r3_south_working_animation()
+        or mining_drill_r3_working_animation(direction)
+end
+
+local function mining_drill_r3_base_animation(direction)
+    local shift_y = ({North = 0, East = 0.3125, South = 0, West = 0.40625})[direction]
+    return {
+        filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-"
+            .. direction .. "-Base.png",
+        priority = "extra-high",
+        width = 384, height = 384,
+        frame_count = 1, line_length = 1,
+        shift = {0, shift_y}, scale = 0.46875
+    }
+end
+
 data:extend({
     create_machinery_item("mining-drill-r2",
         "__RExtended__/graphics/icons/Machinery/Mining-Drill/Mining-Drill-R2.png",
@@ -164,7 +182,6 @@ data:extend({
         },
         {{type = "item", name = "mining-drill-r3", amount = 1}}
     ),
-    -- Entities
     {--Mining Drill R2
         type = "mining-drill",
         name = "mining-drill-r2",
@@ -311,98 +328,67 @@ data:extend({
             {"consumption", "speed", "productivity", "pollution"}
         ),
         graphics_set = {
+            -- Show idle graphics only while stopped, not over the working animation.
             always_draw_idle_animation = false,
+            -- Reuse the working body and cutters to avoid jumping to a different idle pose.
+            -- Each function runs once during prototype creation and returns a layered animation.
             idle_animation = {
-                north = {
-                    priority = "extra-high",
-                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-North-Idle.png",
-                    width = 384,
-                    height = 384,
-                    frame_count = 1,
-                    line_length = 1,
-                    shift = {0, 0},
-                    scale = 0.46875
-                },
-                east = {
-                    priority = "extra-high",
-                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-East-Idle.png",
-                    width = 384,
-                    height = 384,
-                    frame_count = 1,
-                    line_length = 1,
-                    shift = {0, 0.3125},
-                    scale = 0.46875
-                },
-                south = {
-                    priority = "extra-high",
-                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-South-Idle.png",
-                    width = 384,
-                    height = 384,
-                    frame_count = 1,
-                    line_length = 1,
-                    shift = {0, 0},
-                    scale = 0.46875
-                },
-                west = {
-                    priority = "extra-high",
-                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-West-Idle.png",
-                    width = 384,
-                    height = 384,
-                    frame_count = 1,
-                    line_length = 1,
-                    shift = {0, 0.40625},
-                    scale = 0.46875
-                }
+                north = (function()
+                    local animation = mining_drill_r3_main_animation("North")
+                    local base = mining_drill_r3_base_animation("North")
+                    -- Repeat the static base to match the body's 48-frame cycle and timing.
+                    base.repeat_count = 48
+                    base.animation_speed = 0.6
+                    -- Draw the base behind the body and cutters in this idle animation.
+                    table.insert(animation.layers, 1, base)
+                    return animation
+                end)(),
+                east = (function()
+                    local animation = mining_drill_r3_main_animation("East")
+                    local base = mining_drill_r3_base_animation("East")
+                    -- Repeat the static base to match the body's 48-frame cycle and timing.
+                    base.repeat_count = 48
+                    base.animation_speed = 0.6
+                    -- Draw the base behind the body and cutters in this idle animation.
+                    table.insert(animation.layers, 1, base)
+                    return animation
+                end)(),
+                south = (function()
+                    local animation = mining_drill_r3_main_animation("South")
+                    local base = mining_drill_r3_base_animation("South")
+                    -- Repeat the static base to match the body's 48-frame cycle and timing.
+                    base.repeat_count = 48
+                    base.animation_speed = 0.6
+                    -- Draw the base behind the body and cutters in this idle animation.
+                    table.insert(animation.layers, 1, base)
+                    return animation
+                end)(),
+                west = (function()
+                    local animation = mining_drill_r3_main_animation("West")
+                    local base = mining_drill_r3_base_animation("West")
+                    -- Repeat the static base to match the body's 48-frame cycle and timing.
+                    base.repeat_count = 48
+                    base.animation_speed = 0.6
+                    -- Draw the base behind the body and cutters in this idle animation.
+                    table.insert(animation.layers, 1, base)
+                    return animation
+                end)()
             },
+            -- Moving body and cutter layers for each working direction.
             animation = {
-                north = {
-                    priority = "extra-high",
-                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-North-Base.png",
-                    width = 384,
-                    height = 384,
-                    frame_count = 1,
-                    line_length = 1,
-                    shift = {0, 0},
-                    scale = 0.46875
-                },
-                east = {
-                    priority = "extra-high",
-                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-East-Base.png",
-                    width = 384,
-                    height = 384,
-                    frame_count = 1,
-                    line_length = 1,
-                    shift = {0, 0.3125},
-                    scale = 0.46875
-                },
-                south = {
-                    priority = "extra-high",
-                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-South-Base.png",
-                    width = 384,
-                    height = 384,
-                    frame_count = 1,
-                    line_length = 1,
-                    shift = {0, 0},
-                    scale = 0.46875
-                },
-                west = {
-                    priority = "extra-high",
-                    filename = "__RExtended__/graphics/entity/Machinery/Mining-Drill/Mining-Drill-R3-West-Base.png",
-                    width = 384,
-                    height = 384,
-                    frame_count = 1,
-                    line_length = 1,
-                    shift = {0, 0.40625},
-                    scale = 0.46875
-                }
+                north = mining_drill_r3_main_animation("North"),
+                east = mining_drill_r3_main_animation("East"),
+                south = mining_drill_r3_main_animation("South"),
+                west = mining_drill_r3_main_animation("West")
             },
+            -- While working, draw the static base separately behind the main animation.
             working_visualisations = {{
                 always_draw = false,
-                constant_speed = true,
-                north_animation = mining_drill_r3_working_animation("North"),
-                east_animation = mining_drill_r3_working_animation("East"),
-                south_animation = mining_drill_r3_south_working_animation(),
-                west_animation = mining_drill_r3_working_animation("West")
+                secondary_draw_order = -1,
+                north_animation = mining_drill_r3_base_animation("North"),
+                east_animation = mining_drill_r3_base_animation("East"),
+                south_animation = mining_drill_r3_base_animation("South"),
+                west_animation = mining_drill_r3_base_animation("West")
             }}
         },
         resource_searching_radius = 3,

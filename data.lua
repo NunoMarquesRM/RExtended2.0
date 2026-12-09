@@ -26,6 +26,7 @@ require("prototypes.Energy.Accumulators")
 require("prototypes.Energy.Solar-Panels")
 require("prototypes.Energy.Poles")
 require("prototypes.Energy.Steam-Engines")
+require("prototypes.Energy.Nuclear-Power")
 
 -- Storage
 require("prototypes.Storage.Pumps")

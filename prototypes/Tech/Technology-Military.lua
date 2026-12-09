@@ -21,7 +21,7 @@ data:extend({
     ),
     create_tech("exoskeleton-tech-r2", "Military/Exoskeleton-Tech-r2", 256, "a-j-b",
         {
-            "exoskeleton-equipment", "power-armor-mk2", "advanced-intermediate-products-r3",
+            "exoskeleton-equipment", "night-vision-equipment", "power-armor-mk2", "advanced-intermediate-products-r3",
             "energy-accumulator-r1", "space-science-pack"
         },
         {
@@ -37,6 +37,9 @@ data:extend({
             },
             time = 30,
         },
-        {{type = "unlock-recipe", recipe = "exoskeleton-equipment-r2"}}
+        {
+            create_unlock_recipe("exoskeleton-equipment-r2"),
+            create_unlock_recipe("night-vision-equipment-r2")
+        }
     )
 })

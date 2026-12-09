@@ -75,6 +75,26 @@ Electric Energy Accumulator R1 [Automation + Logistic + Chemical]
   - Recipe: 1 Accumulator R2, 2 Elite Fuses, and 5 Lithium Batteries; 10 seconds. Capacity is 50 MJ, with 1.5 MW input and output limits.
   - The preceding accumulator research supplies the predecessor machine and battery recipe. Advanced Intermediate Products 3 supplies Amazonium fuses and covers Production Science Pack through Lithium and Advanced Ore Processing R1; Utility Science Pack supplies the corresponding science pack. None of these direct prerequisites covers another.
 
+### Elite Nuclear Power
+
+Requires Nuclear Power, Advanced Intermediate Products 3, and Utility Science Pack.
+Research takes 1,500 units at 60 seconds each, using one Automation, Logistic, Chemical,
+Production, and Utility science pack per unit.
+
+Unlocks the Elite Nuclear Reactor, Elite Heat Pipe, Elite Heat Exchanger, and Elite Steam Turbine.
+See the [Elite Nuclear Power recipes](prototype-chains.md#elite-nuclear-power).
+
+### Amazonium Reactor Fuel
+
+Requires Nuclear Power, Advanced Intermediate Products 3, Utility Science Pack, and the
+Enriched Coal research that unlocks the Enrichment Chamber (`diesel-energy-r1`).
+Research takes 1,250 units at 45 seconds each, using one Automation, Logistic, Chemical,
+Production, and Utility science pack per unit.
+
+Unlocks both fuel suspensions, the empty and filled capsules, both Fuel-Grade Granules
+recipes, the Amazonium Capsule Curing Machine, and the recipes to fill and cure an uncured
+capsule. See the [Amazonium Reactor Fuel chain](prototype-chains.md#amazonium-reactor-fuel).
+
 ## Materials, Processing, and Machinery
 
 ```text
@@ -323,8 +343,9 @@ Tech details and recipe unlocks:
 ## Military
 
 ```text
-Elite Exoskeleton
+Advanced Personal Equipment
    ├── Exoskeleton Equipment
+   ├── Night Vision Equipment
    ├── Power Armor MK2
    ├── Advanced Intermediate Products 3
    ├── Advanced Accumulator
@@ -337,12 +358,14 @@ Elite Laser Turret
    └── Space Science Pack
 ```
 
-Both technologies require Automation, Logistic, Military, Chemical, Production, Utility, and Space science packs. Elite Exoskeleton unlocks the Elite Exoskeleton recipe; Elite Laser Turret unlocks the Elite Laser Turret recipe.
+Both technologies require Automation, Logistic, Military, Chemical, Production, Utility, and Space science packs. Advanced Personal Equipment unlocks Elite Exoskeleton and Advanced Night Vision. Elite Laser Turret research unlocks the Elite Laser Turret recipe.
 
-- Elite Exoskeleton research costs 1,500 of all seven science packs at 30 seconds per unit.
+- Advanced Personal Equipment research costs 1,500 of all seven science packs at 30 seconds per unit.
   - Recipe: 4 vanilla Exoskeletons, 5 Elite Electronic Components, 2 Elite Fuses, and 10 Lithium Batteries; 20 seconds.
   - Advanced Intermediate Products 3 supplies Amazonium parts; Advanced Accumulator research unlocks the Lithium Battery recipe. Space Science Pack guarantees white science, and the remaining science requirements are covered by these paths and Power Armor MK2. Vanilla Exoskeleton research supplies the predecessor equipment, and Power Armor MK2 covers the armor branch.
-  - Equipment, item, recipe, and technology display names are Elite Exoskeleton. Internal identifiers are `exoskeleton-equipment-r2` and `exoskeleton-tech-r2`. Equipment occupies a 2 by 4 grid, provides a 100% movement bonus, and consumes 1 MW.
+  - Elite Exoskeleton occupies a 2 by 4 grid, provides a 100% movement bonus, and consumes 1 MW.
+  - Advanced Night Vision occupies a 2 by 2 grid and draws 40 kW. Its recipe uses 1 vanilla Night Vision, 2 Elite Electronic Components, 2 Amazonium Plates, and 1 Elite Fuse in 20 seconds.
+  - Internal identifiers are `exoskeleton-tech-r2` for the technology, `exoskeleton-equipment-r2` for the exoskeleton, and `night-vision-equipment-r2` for night vision.
 
 - Elite Laser Turret research costs 2,000 of all seven science packs at 60 seconds per unit.
   - Recipe: 4 vanilla Laser Turrets, 20 Processing Units, 2 Speed Modules 2, and 15 Elite Electronic Components; 30 seconds.
